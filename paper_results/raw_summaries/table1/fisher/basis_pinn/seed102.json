@@ -1,0 +1,54 @@
+{
+  "problem": "fisher",
+  "method": "basis_pinn",
+  "target": "analytic_shifted",
+  "seed": 102,
+  "epochs": 400000,
+  "planned_epochs": 400000,
+  "initial_state_sha256": "ec6b74e508d33731255680ff8d0f7840ece2b881da8e628b5bcaa7dbf3ee813c",
+  "training_points_sha256": "c6ccbe9437daae5b036b3da6c823db15a88a10aecc2c9638e315703672427d5c",
+  "noise": 0.01,
+  "n_observations": 1200,
+  "basis_family": "rbf",
+  "basis_size": 8,
+  "alpha": 1e-05,
+  "err_u": 0.002285654190927744,
+  "err_target": 0.005696653854101896,
+  "err_target_analytic": 0.0057111506254734455,
+  "is_complete_original_budget": true,
+  "run_type": "frozen_target_validation",
+  "run_kind": "full",
+  "frozen_target_sha256": "a5401b795788ed29d313891b43fc462ead195f2a7f27b8777c818487c1c855a1",
+  "phase_steps": {
+    "data_fit": 100000,
+    "joint": 300000
+  },
+  "final_coefficients_convention": "VP native last conditional solve before final state update; Adam methods use final updated coefficients",
+  "common_loss_components": {
+    "obs": 1.0828503604898287e-07,
+    "ic": 3.341913412668873e-08,
+    "bc": 2.0336888439942413e-07,
+    "pde": 1.307874026679201e-05
+  },
+  "common_loss_weights": {
+    "pde": 1.0,
+    "obs": 100.0,
+    "ic": 100.0,
+    "bc": 100.0
+  },
+  "common_loss_note": "Fixed clean shared validation objective; training objective retained separately.",
+  "common_validation_components": {
+    "obs": 1.0828503604898287e-07,
+    "ic": 3.341913412668873e-08,
+    "bc": 2.0336888439942413e-07,
+    "pde": 1.307874026679201e-05
+  },
+  "common_validation_weights": {
+    "pde": 1.0,
+    "obs": 100.0,
+    "ic": 100.0,
+    "bc": 100.0
+  },
+  "common_validation_points_sha256": "d73a47c81c1836826dd620c303c7c53303cf2bc851a20a419888250ae3a9da3b",
+  "common_validation_protocol": "Fixed collocation seed271828;1200 noiseless FD observations with seed20261026 excluding the canonical1200 training-observation pool. Same across all training seeds/noise/sparsity. Original BPN sampler can overlap by chance."
+}

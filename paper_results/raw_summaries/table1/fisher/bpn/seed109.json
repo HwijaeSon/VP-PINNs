@@ -1,0 +1,63 @@
+{
+  "problem": "fisher",
+  "method": "bpn",
+  "seed": 109,
+  "target": "analytic_shifted",
+  "representation_version": "fisher_bpn_timed_v1",
+  "noise": 0.01,
+  "n_observations": 1200,
+  "planned_epochs": 400000,
+  "training_points_sha256": "9e7605d3fc2d82ef144e354839a4bb048787653251c09866d12d28c79f3589e5",
+  "frozen_target_sha256": "a5401b795788ed29d313891b43fc462ead195f2a7f27b8777c818487c1c855a1",
+  "err_u": 0.2652301490306854,
+  "err_target": 0.2961246371269226,
+  "err_target_analytic": 0.29615375597153093,
+  "epochs": 400000,
+  "completed_epochs": 400000,
+  "run_type": "corrected_frozen_target_validation",
+  "run_kind": "full",
+  "is_complete_original_budget": true,
+  "full_original_budget": true,
+  "target_representation": "basis",
+  "target_architecture": null,
+  "target_regularization": "coefficient_l2_alpha1e-5",
+  "basis_regularization_applied": true,
+  "basis_family": "rbf",
+  "basis_size": 8,
+  "alpha": 1e-05,
+  "initial_state_sha256": "e42ad73e1c2a728b32a755e678d6a3c33c5526876f6a55b2fe44fc1c9de55563",
+  "phase_steps": {
+    "warmup": 5000,
+    "inner": 395000
+  },
+  "err_target_reference": "Original benchmark interpolated finite-difference reaction field",
+  "common_loss_components": {
+    "obs": 0.0008049272582866251,
+    "ic": 2.076758676139434e-07,
+    "bc": 2.2274789444054477e-06,
+    "pde": 4.84812858303485e-07
+  },
+  "common_loss_weights": {
+    "pde": 1.0,
+    "obs": 100.0,
+    "ic": 100.0,
+    "bc": 100.0
+  },
+  "common_loss_note": "Fixed clean shared validation objective; training objective retained separately.",
+  "common_validation_components": {
+    "obs": 0.0008049272582866251,
+    "ic": 2.076758676139434e-07,
+    "bc": 2.2274789444054477e-06,
+    "pde": 4.84812858303485e-07
+  },
+  "common_validation_weights": {
+    "pde": 1.0,
+    "obs": 100.0,
+    "ic": 100.0,
+    "bc": 100.0
+  },
+  "common_validation_points_sha256": "d73a47c81c1836826dd620c303c7c53303cf2bc851a20a419888250ae3a9da3b",
+  "common_validation_protocol": "Fixed collocation seed271828;1200 noiseless FD observations with seed20261026 excluding the canonical1200 training-observation pool. Same across all training seeds/noise/sparsity. Original BPN sampler can overlap by chance.",
+  "iteration_units": "one state-network Adam update; BPN outer hypergradient/target update included at its original boundary",
+  "native_basis_size": 12
+}

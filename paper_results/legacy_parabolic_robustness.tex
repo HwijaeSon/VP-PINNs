@@ -1,0 +1,58 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Noise level: $\mathrm{err}_u$}}
+& \multicolumn{3}{c}{\textbf{Noise level: $\mathrm{err}_f$}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+\textbf{Method}
+& \textbf{1\%} & \textbf{5\%} & \textbf{10\%}
+& \textbf{1\%} & \textbf{5\%} & \textbf{10\%} \\
+\midrule
+Vanilla    & $3.1562\mathrm{e}{-2}$ & $4.9073\mathrm{e}{-2}$ & $3.6869\mathrm{e}{-2}$ & $2.0765\mathrm{e}{-1}$ & $2.2798\mathrm{e}{-1}$ & $2.3130\mathrm{e}{-1}$ \\
+
+h-PINN      & $3.9945\mathrm{e}{-2}$ & $4.5223\mathrm{e}{-2}$ & $5.7120\mathrm{e}{-2}$ & $6.6015\mathrm{e}{-2}$ & $8.5185\mathrm{e}{-2}$ & $1.2998\mathrm{e}{-1}$ \\
+Vanilla $(\lambda=50)$  & $4.6414\mathrm{e}{-3}$ & $1.0077\mathrm{e}{-2}$ & $1.9777\mathrm{e}{-2}$ & $3.5142\mathrm{e}{-2}$ & $6.3889\mathrm{e}{-2}$ & $1.2229\mathrm{e}{-1}$ \\
+
+
+MultiAdam  & $1.0078\mathrm{e}{+0}$\,$^\dagger$ & $1.2805\mathrm{e}{+0}$\,$^\dagger$ & $1.0532\mathrm{e}{+0}$\,$^\dagger$ & $1.0000\mathrm{e}{+0}$\,$^\dagger$ & $1.0013\mathrm{e}{+0}$\,$^\dagger$ & $1.0004\mathrm{e}{+0}$\,$^\dagger$ \\
+
+VarPro-F1  & $7.9022\mathrm{e}{-1}$\,$^\dagger$  & $7.9014\mathrm{e}{-1}$\,$^\dagger$ & $7.9004\mathrm{e}{-1}$\,$^\dagger$ & $8.5462\mathrm{e}{-1}$\,$^\dagger$ & $8.5468\mathrm{e}{-1}$\,$^\dagger$  &  $8.5475\mathrm{e}{-1}$\,$^\dagger$ \\
+BPN        & $6.8943\mathrm{e}{-2}$ & $6.3382\mathrm{e}{-2}$ & $7.3126\mathrm{e}{-2}$ & $6.1348\mathrm{e}{-1}$\,$^\dagger$ & $7.5052\mathrm{e}{-1}$\,$^\dagger$ & $7.5231\mathrm{e}{-1}$\,$^\dagger$ \\
+
+\midrule
+VP-PINN (Ours)          & $\mathbf{3.3857e{-3}}$ & $\mathbf{9.3104e{-3}}$ & $\mathbf{1.8127e{-2}}$ & $\mathbf{1.2820e{-2}}$ & $\mathbf{3.5969e{-2}}$ & $\mathbf{7.2568e{-2}}$ \\
+\midrule
+
+& \multicolumn{3}{c}{\textbf{Number of observations: $\mathrm{err}_u$}}
+& \multicolumn{3}{c}{\textbf{Number of observations: $\mathrm{err}_f$}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+\textbf{Method}
+& \textbf{1,250} & \textbf{1,750} & \textbf{2,250}
+& \textbf{1,250} & \textbf{1,750} & \textbf{2,250} \\
+\midrule
+Vanilla    & $4.2933\mathrm{e}{-2}$ & $4.1704\mathrm{e}{-2}$ & $3.1216\mathrm{e}{-2}$ & $2.1960\mathrm{e}{-1}$ & $2.6976\mathrm{e}{-1}$ & $2.1752\mathrm{e}{-1}$ \\
+h-PINN      & $3.5181\mathrm{e}{-2}$ & $3.4192\mathrm{e}{-2}$ & $3.9661\mathrm{e}{-2}$ & $5.9596\mathrm{e}{-2}$ & $5.9889\mathrm{e}{-2}$ & $6.4346\mathrm{e}{-2}$ \\
+
+Vanilla $(\lambda=50)$ & $4.6095\mathrm{e}{-3}$ & $3.5384\mathrm{e}{-3}$ & $3.6058\mathrm{e}{-3}$ & $3.1671\mathrm{e}{-2}$ & $3.5587\mathrm{e}{-2}$ & $3.2134\mathrm{e}{-2}$ \\
+
+MultiAdam  & $1.0107\mathrm{e}{+0}$\,$^\dagger$ & $1.1350\mathrm{e}{+0}$\,$^\dagger$ & $1.2489\mathrm{e}{+0}$\,$^\dagger$ & $1.0001\mathrm{e}{+0}$\,$^\dagger$ & $9.9999\mathrm{e}{-1}$\,$^\dagger$ & $1.0000\mathrm{e}{+0}$\,$^\dagger$ \\
+
+VarPro-F1  & $7.9143\mathrm{e}{-1}$\,$^\dagger$ & $7.9130\mathrm{e}{-1}$\,$^\dagger$  & $7.9054\mathrm{e}{-1}$\,$^\dagger$  & $8.5497\mathrm{e}{-1}$\,$^\dagger$ & $8.5577\mathrm{e}{-1}$\,$^\dagger$ & $8.5523\mathrm{e}{-1}$\,$^\dagger$  \\
+
+BPN        & $2.9582\mathrm{e}{-2}$ & $7.7617\mathrm{e}{-2}$ & $5.4379\mathrm{e}{-2}$ & $3.5875\mathrm{e}{-1}$ & $8.2233\mathrm{e}{-1}$\,$^\dagger$ & $5.2544\mathrm{e}{-1}$\,$^\dagger$ \\
+
+
+\midrule
+VP-PINN (Ours)         & $\mathbf{3.1924e{-3}}$ & $\mathbf{2.6971e{-3}}$ & $\mathbf{2.9254e{-3}}$ & $\mathbf{1.0992e{-2}}$ & $\mathbf{1.3125e{-2}}$ & $\mathbf{1.0492e{-2}}$ \\
+\bottomrule
+\end{tabular}
+\caption{Robustness on the parabolic inverse-source problem under observation
+noise and reduced numbers of observations. The best result in each column is
+shown in bold. $\dagger$ marks a reported relative error of at least $0.5$; it is not a solver stopping test.}
+\label{tab:parabolic_robustness}
+\end{table*}

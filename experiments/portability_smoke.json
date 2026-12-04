@@ -1,0 +1,106 @@
+{
+  "python_syntax_files": 41,
+  "help_checks": [
+    {
+      "module": "rebuttal_sources",
+      "returncode": 0,
+      "stderr": "",
+      "usage_present": true,
+      "mode": "help only; no training, evaluation or profiling"
+    },
+    {
+      "module": "rebuttal_darcy",
+      "returncode": 0,
+      "stderr": "",
+      "usage_present": true,
+      "mode": "help only; no training, evaluation or profiling"
+    },
+    {
+      "module": "rebuttal_fisher",
+      "returncode": 0,
+      "stderr": "",
+      "usage_present": true,
+      "mode": "help only; no training, evaluation or profiling"
+    },
+    {
+      "module": "fisher_mlp_baseline",
+      "returncode": 0,
+      "stderr": "",
+      "usage_present": true,
+      "mode": "help only; no training, evaluation or profiling"
+    },
+    {
+      "module": "fisher_extra_baselines",
+      "returncode": 0,
+      "stderr": "",
+      "usage_present": true,
+      "mode": "help only; no training, evaluation or profiling"
+    },
+    {
+      "module": "rebuttal_varpro",
+      "returncode": 0,
+      "stderr": "",
+      "usage_present": true,
+      "mode": "help only; no training, evaluation or profiling"
+    },
+    {
+      "module": "darcy_varprof1_figure1",
+      "returncode": 0,
+      "stderr": "",
+      "usage_present": true,
+      "mode": "help only; no training, evaluation or profiling"
+    }
+  ],
+  "original_files_unchanged_during_export": true,
+  "copied_original_files": 55,
+  "added_compatibility_files": 2,
+  "notebooks_checked_output_empty": 15,
+  "hardcoded_home_or_mnt_data_source_hits": [],
+  "static_nonstdlib_import_roots": [
+    "IPython",
+    "basis",
+    "common",
+    "config",
+    "darcy_native_methods",
+    "darcy_runner",
+    "data",
+    "fisher_baselines",
+    "fisher_core",
+    "fisher_extra_baselines",
+    "fisher_kpp43",
+    "fisher_mlp_baseline",
+    "fisher_rebuttal_support",
+    "fisher_runner",
+    "matplotlib",
+    "models",
+    "mpl_toolkits",
+    "numpy",
+    "pandas",
+    "rebuttal_darcy",
+    "rebuttal_fisher",
+    "rebuttal_source_baselines",
+    "rebuttal_sources",
+    "rebuttal_timing",
+    "rebuttal_varpro",
+    "scipy",
+    "src",
+    "threadpoolctl",
+    "torch",
+    "tqdm",
+    "training",
+    "utils",
+    "vendor",
+    "vp_elliptic_core",
+    "vp_pinn_core"
+  ],
+  "post_help_changes": {
+    "description": "Fisher default data-root aligned with public launcher; path-only change",
+    "new_default": "ROOT/datasets/fisher",
+    "syntax_rechecked": [
+      "rebuttal_fisher.py",
+      "fisher_mlp_baseline.py",
+      "fisher_extra_baselines.py",
+      "rebuttal_varpro.py"
+    ]
+  }
+}

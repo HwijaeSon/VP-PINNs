@@ -1,0 +1,460 @@
+[
+  {
+    "source": "experiments/rebuttal_sources.py",
+    "export": "experiments/rebuttal_sources.py",
+    "original_sha256": "c36543b4f6e67886b62ddb241aa95f6158188109cbef0c6e7e0ee89926117210",
+    "exported_sha256": "dc4eb634acd6c2a6e21f2492c1e4303f53ba01ac9c21a343263337ff65613b41",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "experiments/rebuttal_source_baselines.py",
+    "export": "experiments/rebuttal_source_baselines.py",
+    "original_sha256": "f9a18f1aede6c9f71a809728d3db31acd7a61f3de20f8e45c9a6b9729e6fa7dc",
+    "exported_sha256": "f9a18f1aede6c9f71a809728d3db31acd7a61f3de20f8e45c9a6b9729e6fa7dc",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "experiments/rebuttal_darcy.py",
+    "export": "experiments/rebuttal_darcy.py",
+    "original_sha256": "8ecacb36cbf31d0d0e47c8cc678f8dc4db721b904c7b6927cbf5575967009fd5",
+    "exported_sha256": "27146095e3d6d8c0437d6271b4a7fd63b6d75af778b5b010ff5c27506f4a7c1e",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "experiments/darcy_native_methods.py",
+    "export": "experiments/darcy_native_methods.py",
+    "original_sha256": "437f77945d1c7fb2cd6c0bec2f99ff1b35551f27625aeb5cf3f048d801ff80aa",
+    "exported_sha256": "437f77945d1c7fb2cd6c0bec2f99ff1b35551f27625aeb5cf3f048d801ff80aa",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "experiments/darcy_runner.py",
+    "export": "experiments/darcy_runner.py",
+    "original_sha256": "5a2ffca9146d991e44b0c357b706e6d1a9b7d9b6f69628d6fc9150a8ef7c4800",
+    "exported_sha256": "5cd97d24aca04a3dd8e2c4b42d7ab582a67c87237684a91f4fd92a4b03f40859",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "experiments/rebuttal_fisher.py",
+    "export": "experiments/rebuttal_fisher.py",
+    "original_sha256": "9c50c9683b31de3f70b0db4cf66e7ef7bfce7ad975cecc06b439cfa9ddef91cc",
+    "exported_sha256": "f502fce6b948473e1c2bf8752f012666878ef844fe29ab0496ac8de2c08f3522",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "experiments/fisher_runner.py",
+    "export": "experiments/fisher_runner.py",
+    "original_sha256": "3f8294e10b0da2611db633d5e7c152cc8463e9159c0835bf4cf00bcc835f971e",
+    "exported_sha256": "55a13ba58734df9beea389dda1597d17ec0c3b88399adf3595150dcce2570676",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "experiments/fisher_baselines.py",
+    "export": "experiments/fisher_baselines.py",
+    "original_sha256": "2190dc2f688db603f47b97f608d2879b752dced7eb3ecb101f1b1d6bf4240707",
+    "exported_sha256": "2190dc2f688db603f47b97f608d2879b752dced7eb3ecb101f1b1d6bf4240707",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "experiments/fisher_rebuttal_support.py",
+    "export": "experiments/fisher_rebuttal_support.py",
+    "original_sha256": "5f096a496a596715a270b0bcbba670ac83153c5901759720eaf4e1d24b06872a",
+    "exported_sha256": "5f096a496a596715a270b0bcbba670ac83153c5901759720eaf4e1d24b06872a",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "experiments/fisher_mlp_baseline.py",
+    "export": "experiments/fisher_mlp_baseline.py",
+    "original_sha256": "057649b3e3f7c210c4aa7f631366eed1da8b509e93a719a0f471db67912d5a7b",
+    "exported_sha256": "8b2b6c5c64318a7d36257fb4bcb6f1dedd8f729fc63a33c45035b85c9ca54f23",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "experiments/fisher_extra_baselines.py",
+    "export": "experiments/fisher_extra_baselines.py",
+    "original_sha256": "ec7501e1f84acfbf2cdbfe87d9c20b87c78f1d497b516bdf5861d6cab8f89982",
+    "exported_sha256": "e0cca8f3862166b638f60991a07b1fdbe45fd8772093b2c86c4a0cc336550468",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "experiments/rebuttal_varpro.py",
+    "export": "experiments/rebuttal_varpro.py",
+    "original_sha256": "18e17a09f8e088999586f50a33a1478fe02ad5da8a12de5f7f1a3b4e3645f751",
+    "exported_sha256": "73bd1ea5f143e1551b110aaf3b649b12c19383e27f272cfc782a3e6b9a061081",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "experiments/rebuttal_timing.py",
+    "export": "experiments/rebuttal_timing.py",
+    "original_sha256": "5fbe763d4ffb65c1e263fe8cc398ba7650a82f5b964eb59755d9942e94076b26",
+    "exported_sha256": "5fbe763d4ffb65c1e263fe8cc398ba7650a82f5b964eb59755d9942e94076b26",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "experiments/darcy_varprof1_figure1.py",
+    "export": "experiments/darcy_varprof1_figure1.py",
+    "original_sha256": "61cae07db8f45bbe8583da96091a5c2a68fcef02c167df54c9a57ffc5e3e983b",
+    "exported_sha256": "c05246d97a6cc8f1dfd10a6c78c65970dd1be4920c94ced8e790dd898e5c150c",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "source/aaai/darcy/bpn_darcy_final.ipynb",
+    "export": "source/aaai/darcy/bpn_darcy_final.ipynb",
+    "original_sha256": "9c6e68b952f51abba1318e55ab2ab73ad3835eb792aef5bdee37120a541f627e",
+    "exported_sha256": "9c6e68b952f51abba1318e55ab2ab73ad3835eb792aef5bdee37120a541f627e",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/darcy/darcy_baseline_vpdata(42).ipynb",
+    "export": "source/aaai/darcy/darcy_baseline_vpdata(42).ipynb",
+    "original_sha256": "fd0a6ce675ff3abadec1ad0686a0ae4a11d0f3e9f0c7cd99bae85f54a7465856",
+    "exported_sha256": "fd0a6ce675ff3abadec1ad0686a0ae4a11d0f3e9f0c7cd99bae85f54a7465856",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/darcy/multiadam_darcy_vp_output_cleared.ipynb",
+    "export": "source/aaai/darcy/multiadam_darcy_vp_output_cleared.ipynb",
+    "original_sha256": "aad74251dea9ff13a36491bd01fe012c1b5c467c0fd0a6ee696f1ffe383294cd",
+    "exported_sha256": "aad74251dea9ff13a36491bd01fe012c1b5c467c0fd0a6ee696f1ffe383294cd",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/darcy/vp_darcy(42).ipynb",
+    "export": "source/aaai/darcy/vp_darcy(42).ipynb",
+    "original_sha256": "ba93f2e1fe3ae4a4137e715d6a39d11c24d784f6b1a22c9a81920e0f33a8af3f",
+    "exported_sha256": "ba93f2e1fe3ae4a4137e715d6a39d11c24d784f6b1a22c9a81920e0f33a8af3f",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/elliptic/bpn_elliptic_final.ipynb",
+    "export": "source/aaai/elliptic/bpn_elliptic_final.ipynb",
+    "original_sha256": "fcfb867df5fb7653dd96314bcc75d0ba92da665999ad97a2c196dec75564e738",
+    "exported_sha256": "fcfb867df5fb7653dd96314bcc75d0ba92da665999ad97a2c196dec75564e738",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/elliptic/elliptic_5loss_comparison(42)_4096.ipynb",
+    "export": "source/aaai/elliptic/elliptic_5loss_comparison(42)_4096.ipynb",
+    "original_sha256": "5b71fe22f528bdbb87dc88e524758d4d03b7fdb8f0bb06f8e10fcc4a06bf41a8",
+    "exported_sha256": "5b71fe22f528bdbb87dc88e524758d4d03b7fdb8f0bb06f8e10fcc4a06bf41a8",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/elliptic/multiadam_elliptic_final.ipynb",
+    "export": "source/aaai/elliptic/multiadam_elliptic_final.ipynb",
+    "original_sha256": "f1b081703cd991c8027f79e46038918134e005c2ae16e7356673dc4410642002",
+    "exported_sha256": "f1b081703cd991c8027f79e46038918134e005c2ae16e7356673dc4410642002",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/elliptic/vp_elliptic_48basis(42)_obs_neu_k1.ipynb",
+    "export": "source/aaai/elliptic/vp_elliptic_48basis(42)_obs_neu_k1.ipynb",
+    "original_sha256": "3175a55eac29758f167a4645b8e4ef5867dc9eb9f531fef62c77367f7e52d873",
+    "exported_sha256": "3175a55eac29758f167a4645b8e4ef5867dc9eb9f531fef62c77367f7e52d873",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/elliptic/vp_elliptic_core.py",
+    "export": "source/aaai/elliptic/vp_elliptic_core.py",
+    "original_sha256": "8d63a5e96a13a2ac07daf77b039b25b93f44d9dddf2f68da643259c6d3b0fe48",
+    "exported_sha256": "8d63a5e96a13a2ac07daf77b039b25b93f44d9dddf2f68da643259c6d3b0fe48",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/bpn_fisher_final.ipynb",
+    "export": "source/aaai/fisher/bpn_fisher_final.ipynb",
+    "original_sha256": "ab613ec62cc835a82ea4b2147001686bc794abf6df163c964b3b165bf275a61f",
+    "exported_sha256": "ab613ec62cc835a82ea4b2147001686bc794abf6df163c964b3b165bf275a61f",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_core/__init__ .py",
+    "export": "source/aaai/fisher/fisher_core/__init__ .py",
+    "original_sha256": "a559703769d4ab87f7a748a69f5fe2af5aba1e0067191d2afc2085db7616bbbd",
+    "exported_sha256": "a559703769d4ab87f7a748a69f5fe2af5aba1e0067191d2afc2085db7616bbbd",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_core/basis.py",
+    "export": "source/aaai/fisher/fisher_core/basis.py",
+    "original_sha256": "98c666e65e23e6eb362550bbdfd4eb21592681f648b0985b9db16282cfa4c341",
+    "exported_sha256": "98c666e65e23e6eb362550bbdfd4eb21592681f648b0985b9db16282cfa4c341",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_core/config.py",
+    "export": "source/aaai/fisher/fisher_core/config.py",
+    "original_sha256": "f755477291b9052f8bc9d2cce4218615f4ba249e55b622bb1e3fcce1be68bba0",
+    "exported_sha256": "f755477291b9052f8bc9d2cce4218615f4ba249e55b622bb1e3fcce1be68bba0",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_core/data.py",
+    "export": "source/aaai/fisher/fisher_core/data.py",
+    "original_sha256": "d2fe90b614b04322bd3e67296100ab29b4416966951b975283c5c59e51adf610",
+    "exported_sha256": "d2fe90b614b04322bd3e67296100ab29b4416966951b975283c5c59e51adf610",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_core/models.py",
+    "export": "source/aaai/fisher/fisher_core/models.py",
+    "original_sha256": "3d7e1e76fff198c291925e5c9caccd99f934df39f3d5cb470ce347fd5d4daf26",
+    "exported_sha256": "3d7e1e76fff198c291925e5c9caccd99f934df39f3d5cb470ce347fd5d4daf26",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_core/plotting.py",
+    "export": "source/aaai/fisher/fisher_core/plotting.py",
+    "original_sha256": "0a39de9e053909cf59d6683538ae50276479415e597bab0de0df29c7654a8f03",
+    "exported_sha256": "0a39de9e053909cf59d6683538ae50276479415e597bab0de0df29c7654a8f03",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_core/training.py",
+    "export": "source/aaai/fisher/fisher_core/training.py",
+    "original_sha256": "222ee812c033013d5ad855a3a336de5de2d288d6e03151e1ccda597ecf731652",
+    "exported_sha256": "222ee812c033013d5ad855a3a336de5de2d288d6e03151e1ccda597ecf731652",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_core/utils.py",
+    "export": "source/aaai/fisher/fisher_core/utils.py",
+    "original_sha256": "34894288837229c3a81f20b9ea243e13bfd470a01b455510fc728e5d6925cad9",
+    "exported_sha256": "34894288837229c3a81f20b9ea243e13bfd470a01b455510fc728e5d6925cad9",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_kpp_43_.ipynb",
+    "export": "source/aaai/fisher/fisher_kpp_43_.ipynb",
+    "original_sha256": "7309a2fdae90cf1e20f6cea10cff1647e4151bec5c174a885be9c885a514b6db",
+    "exported_sha256": "7309a2fdae90cf1e20f6cea10cff1647e4151bec5c174a885be9c885a514b6db",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/fisher/fisher_multiadam_final.ipynb",
+    "export": "source/aaai/fisher/fisher_multiadam_final.ipynb",
+    "original_sha256": "74233c6fb82c3acb0b2b0ec44640521e800fb1059f8eacce6c605a2666d7b23d",
+    "exported_sha256": "74233c6fb82c3acb0b2b0ec44640521e800fb1059f8eacce6c605a2666d7b23d",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/parabolic/bpn_parabolic_final.ipynb",
+    "export": "source/aaai/parabolic/bpn_parabolic_final.ipynb",
+    "original_sha256": "14ca8d3f7fbf3a7bc4264231342307be1a0934866fc1a585ccf18326e76f7f82",
+    "exported_sha256": "14ca8d3f7fbf3a7bc4264231342307be1a0934866fc1a585ccf18326e76f7f82",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/parabolic/multiadam_parabolic.ipynb",
+    "export": "source/aaai/parabolic/multiadam_parabolic.ipynb",
+    "original_sha256": "7db3f194058e3a113927680e49a2c6fc32c2ba389726e9ebfdb44b07bd75a428",
+    "exported_sha256": "7db3f194058e3a113927680e49a2c6fc32c2ba389726e9ebfdb44b07bd75a428",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/parabolic/parabolic_comparison_4loss_42__vpmatched.ipynb",
+    "export": "source/aaai/parabolic/parabolic_comparison_4loss_42__vpmatched.ipynb",
+    "original_sha256": "b4cdde266fe954e7499a5ba93c89f3bd516f7af51448f52f49f563c3395d19dc",
+    "exported_sha256": "b4cdde266fe954e7499a5ba93c89f3bd516f7af51448f52f49f563c3395d19dc",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/parabolic/vp_parabolic_fixed_basis_5.ipynb",
+    "export": "source/aaai/parabolic/vp_parabolic_fixed_basis_5.ipynb",
+    "original_sha256": "634655013b7765eb98c012a22af2d2b20d237f95d8c16b547d6ca3ba5625f36b",
+    "exported_sha256": "aea82231e3fb89d06d400b741e5ccb35ca901802b6462b5549ec98605594f860",
+    "changed": true,
+    "added": false
+  },
+  {
+    "source": "source/aaai/parabolic/vp_pinn_core (3).py",
+    "export": "source/aaai/parabolic/vp_pinn_core (3).py",
+    "original_sha256": "45de49a27cd140b57203e23aedef61cfb3897d2bbf91cb9598094bcc841a3681",
+    "exported_sha256": "45de49a27cd140b57203e23aedef61cfb3897d2bbf91cb9598094bcc841a3681",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/CITATION.bib",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/CITATION.bib",
+    "original_sha256": "e266526960453a08bfc0946dfdd722b8107ac0dae3cc44d9f24f8d335abc84b8",
+    "exported_sha256": "e266526960453a08bfc0946dfdd722b8107ac0dae3cc44d9f24f8d335abc84b8",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/common.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/common.py",
+    "original_sha256": "2583d502b1c625e933553896d8ff3fb1881c5f3263b881fb9f4eec3909e7e78b",
+    "exported_sha256": "2583d502b1c625e933553896d8ff3fb1881c5f3263b881fb9f4eec3909e7e78b",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/darcy_varpro_f1.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/darcy_varpro_f1.py",
+    "original_sha256": "598552ed5381714b837947e3c3a70b47090786c21893e69fd96699200f3ae867",
+    "exported_sha256": "598552ed5381714b837947e3c3a70b47090786c21893e69fd96699200f3ae867",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/elliptic_varpro_f1.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/elliptic_varpro_f1.py",
+    "original_sha256": "4f81794abc36eb111c56f3426da569803656b7b83b2a0e305130a4472d446ce6",
+    "exported_sha256": "4f81794abc36eb111c56f3426da569803656b7b83b2a0e305130a4472d446ce6",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/fisher_kpp_varpro_f1.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/fisher_kpp_varpro_f1.py",
+    "original_sha256": "90d1c377747c26b0be1d4952f9f37ff3931e8016c1b39f6b0d713bcde6fd3690",
+    "exported_sha256": "90d1c377747c26b0be1d4952f9f37ff3931e8016c1b39f6b0d713bcde6fd3690",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/parabolic_varpro_f1.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/parabolic_varpro_f1.py",
+    "original_sha256": "eb5b53eefe2b27dc9ceeb64e48e8dfd82c544b924708ca04771b8e1f6dfc0284",
+    "exported_sha256": "eb5b53eefe2b27dc9ceeb64e48e8dfd82c544b924708ca04771b8e1f6dfc0284",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/__init__.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/__init__.py",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exported_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/elliptic_core.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/elliptic_core.py",
+    "original_sha256": "0f09fd923562fab70be354c6849cdd076513f40ad149f738ae2872cdfae60e32",
+    "exported_sha256": "0f09fd923562fab70be354c6849cdd076513f40ad149f738ae2872cdfae60e32",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/__init__.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/__init__.py",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exported_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/basis.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/basis.py",
+    "original_sha256": "5c76ac221566166e62ec958c45cbc0b4a145f3672309740994571829a5e7c154",
+    "exported_sha256": "5c76ac221566166e62ec958c45cbc0b4a145f3672309740994571829a5e7c154",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/config.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/config.py",
+    "original_sha256": "c9ba8a5efddf5658b700873fe0c7794fbf6498e3f608c3de98d281576387fcfb",
+    "exported_sha256": "c9ba8a5efddf5658b700873fe0c7794fbf6498e3f608c3de98d281576387fcfb",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/data.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/data.py",
+    "original_sha256": "67406a8e58f1b38d7442adfaab33f809e36afc25140dca03a850d0da56e25fb6",
+    "exported_sha256": "67406a8e58f1b38d7442adfaab33f809e36afc25140dca03a850d0da56e25fb6",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/models.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/models.py",
+    "original_sha256": "7b61e563ae08d6390e91076274ca1a84d8c020267859c18cf9111ff611a50221",
+    "exported_sha256": "7b61e563ae08d6390e91076274ca1a84d8c020267859c18cf9111ff611a50221",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/training.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/training.py",
+    "original_sha256": "cfdfa792b9a98eb208e74fa59fed442bcb2c35181739f9d99e01fceef49b1612",
+    "exported_sha256": "cfdfa792b9a98eb208e74fa59fed442bcb2c35181739f9d99e01fceef49b1612",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/utils.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/fisher_core/utils.py",
+    "original_sha256": "34894288837229c3a81f20b9ea243e13bfd470a01b455510fc728e5d6925cad9",
+    "exported_sha256": "34894288837229c3a81f20b9ea243e13bfd470a01b455510fc728e5d6925cad9",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/parabolic_core.py",
+    "export": "source/aaai/varpro/varpro_f1_baselines-20260729T071305Z-1-001/varpro_f1_baselines/deliverables/varpro_f1_baselines/vendor/parabolic_core.py",
+    "original_sha256": "df2dccbd3e2dd51d007321e479a8da1fd4038a3b8bbe51af461953d318429779",
+    "exported_sha256": "df2dccbd3e2dd51d007321e479a8da1fd4038a3b8bbe51af461953d318429779",
+    "changed": false,
+    "added": false
+  },
+  {
+    "source": null,
+    "export": "source/aaai/parabolic/vp_pinn_core.py",
+    "original_sha256": null,
+    "exported_sha256": "eb87bfba5f63bb8c3e734c15fb1718916ada153ba9623d34a1838bd7ad6932e9",
+    "changed": null,
+    "added": true,
+    "role": "Compatibility import for original suffixed filename"
+  },
+  {
+    "source": null,
+    "export": "source/aaai/fisher/fisher_core/__init__.py",
+    "original_sha256": null,
+    "exported_sha256": "866ae493d0593c437736df3ba597f711d915564702007cae08d3b58185e1a919",
+    "changed": null,
+    "added": true,
+    "role": "Package marker for original misspelled init filename"
+  }
+]

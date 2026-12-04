@@ -1,0 +1,97 @@
+{
+  "problem": "fisher",
+  "method": "vanilla",
+  "seed": 106,
+  "target": "analytic_shifted",
+  "representation_version": "fisher_mlp_v1",
+  "target_spec": {
+    "family": "analytic_wide",
+    "offset": 1.1,
+    "width_factor": 1.0,
+    "components": [
+      [
+        0.75,
+        0.38,
+        0.29,
+        0.1,
+        0.13
+      ],
+      [
+        0.55,
+        0.67,
+        0.74,
+        0.12,
+        0.1
+      ]
+    ]
+  },
+  "noise": 0.01,
+  "n_observations": 1200,
+  "training_points_sha256": "68ff0e6183a3db84b10ff8b5ad9b703f5ee608d1c8cf7281f217e45735e48892",
+  "planned_epochs": 400000,
+  "learning_rate_state": 0.001,
+  "learning_rate_target": 0.005,
+  "min_learning_rate": 1e-05,
+  "loss_weights": {
+    "pde": 1.0,
+    "obs": 1.0,
+    "ic": 1.0,
+    "bc": 1.0
+  },
+  "frozen_target_sha256": "a5401b795788ed29d313891b43fc462ead195f2a7f27b8777c818487c1c855a1",
+  "err_u": 0.002849553246051073,
+  "err_target": 0.029102345928549767,
+  "err_target_analytic": 0.0291008336654536,
+  "epochs": 400000,
+  "completed_epochs": 400000,
+  "run_type": "corrected_frozen_target_validation",
+  "run_kind": "full",
+  "is_complete_original_budget": true,
+  "full_original_budget": true,
+  "target_representation": "mlp",
+  "target_architecture": [
+    2,
+    64,
+    64,
+    64,
+    64,
+    1
+  ],
+  "target_regularization": "none",
+  "basis_regularization_applied": false,
+  "basis_family": "rbf",
+  "basis_size": 8,
+  "alpha": 1e-05,
+  "initial_state_sha256": "bd7851dd47080b989ca8b36ec4ebe620bdd362f8ada2651b6ed92503606a9fff",
+  "phase_steps": {
+    "joint": 400000
+  },
+  "err_target_reference": "Original benchmark interpolated finite-difference reaction field",
+  "common_loss_components": {
+    "obs": 1.0633563363171561e-07,
+    "ic": 5.850345985436434e-08,
+    "bc": 8.185986644093646e-08,
+    "pde": 1.214336407429073e-05
+  },
+  "common_loss_weights": {
+    "pde": 1.0,
+    "obs": 100.0,
+    "ic": 100.0,
+    "bc": 100.0
+  },
+  "common_loss_note": "Fixed clean shared validation objective; training objective retained separately.",
+  "common_validation_components": {
+    "obs": 1.0633563363171561e-07,
+    "ic": 5.850345985436434e-08,
+    "bc": 8.185986644093646e-08,
+    "pde": 1.214336407429073e-05
+  },
+  "common_validation_weights": {
+    "pde": 1.0,
+    "obs": 100.0,
+    "ic": 100.0,
+    "bc": 100.0
+  },
+  "common_validation_points_sha256": "d73a47c81c1836826dd620c303c7c53303cf2bc851a20a419888250ae3a9da3b",
+  "common_validation_protocol": "Fixed collocation seed271828;1200 noiseless FD observations with seed20261026 excluding the canonical1200 training-observation pool. Same across all training seeds/noise/sparsity. Original BPN sampler can overlap by chance."
+}

@@ -1,0 +1,47 @@
+{
+  "problem": "fisher",
+  "method": "multiadam",
+  "seed": 103,
+  "target": "analytic_shifted",
+  "err_u": 0.2444222867488861,
+  "err_target": 1.659608244895935,
+  "epochs": 400000,
+  "is_complete_original_budget": true,
+  "err_target_analytic": 1.6595091297402105,
+  "common_loss_components": {
+    "obs": 0.002124100923538208,
+    "ic": 3.475522134976927e-06,
+    "bc": 0.00043130863923579454,
+    "pde": 0.17945922911167145
+  },
+  "common_loss_weights": {
+    "pde": 1.0,
+    "obs": 100.0,
+    "ic": 100.0,
+    "bc": 100.0
+  },
+  "common_loss_note": "Fixed clean shared validation objective; training objective retained separately.",
+  "common_validation_components": {
+    "obs": 0.002124100923538208,
+    "ic": 3.475522134976927e-06,
+    "bc": 0.00043130863923579454,
+    "pde": 0.17945922911167145
+  },
+  "common_validation_weights": {
+    "pde": 1.0,
+    "obs": 100.0,
+    "ic": 100.0,
+    "bc": 100.0
+  },
+  "common_validation_points_sha256": "d73a47c81c1836826dd620c303c7c53303cf2bc851a20a419888250ae3a9da3b",
+  "common_validation_protocol": "Fixed collocation seed271828;1200 noiseless FD observations with seed20261026 excluding the canonical1200 training-observation pool. Same across all training seeds/noise/sparsity. Original BPN sampler can overlap by chance.",
+  "native_basis_size": null,
+  "basis_size": null,
+  "basis_family": "neural_network",
+  "common_reference_basis_size": 8,
+  "noise": 0.01,
+  "n_observations": 1200,
+  "run_type": "frozen_target_validation",
+  "run_kind": "full",
+  "frozen_target_sha256": "a5401b795788ed29d313891b43fc462ead195f2a7f27b8777c818487c1c855a1"
+}

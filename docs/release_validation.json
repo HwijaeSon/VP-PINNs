@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-04",
+  "scope": "Portable code release; execution and artifact checks, not full-budget accuracy reproduction or computational-cost comparison.",
+  "cpu_smoke": {
+    "passed": 32,
+    "planned": 32,
+    "gpu_used": false,
+    "relocated_copy": true,
+    "different_working_directory": true,
+    "runs": [
+      {
+        "problem": "parabolic",
+        "method": "vp",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "parabolic",
+        "method": "basis_pinn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "parabolic",
+        "method": "vanilla",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "parabolic",
+        "method": "vanilla_weighted",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "parabolic",
+        "method": "hpinn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "parabolic",
+        "method": "multiadam",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "parabolic",
+        "method": "bpn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "parabolic",
+        "method": "varprof1",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "elliptic",
+        "method": "vp",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "elliptic",
+        "method": "basis_pinn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "elliptic",
+        "method": "vanilla",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "elliptic",
+        "method": "vanilla_weighted",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "elliptic",
+        "method": "hpinn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "elliptic",
+        "method": "multiadam",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "elliptic",
+        "method": "bpn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "elliptic",
+        "method": "varprof1",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "darcy",
+        "method": "vp",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "darcy",
+        "method": "basis_pinn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "darcy",
+        "method": "vanilla",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "darcy",
+        "method": "vanilla_weighted",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "darcy",
+        "method": "hpinn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "darcy",
+        "method": "multiadam",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "darcy",
+        "method": "bpn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "darcy",
+        "method": "varprof1",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "fisher",
+        "method": "vp",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "fisher",
+        "method": "basis_pinn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "fisher",
+        "method": "vanilla",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "fisher",
+        "method": "vanilla_weighted",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "fisher",
+        "method": "hpinn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "fisher",
+        "method": "multiadam",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "fisher",
+        "method": "bpn",
+        "exit_code": 0,
+        "summary_exists": true
+      },
+      {
+        "problem": "fisher",
+        "method": "varprof1",
+        "exit_code": 0,
+        "summary_exists": true
+      }
+    ],
+    "note": "Two or a few updates (or two VarPro function evaluations), depending on native smoke mode. Darcy VP/Basis summaries explicitly mark development_probe and freeze.smoke_only. Test errors are not published accuracy results.",
+    "post_snapshot_changes": "Explicit P/E BPN basis size 5 equals tested default; Fisher cache default aligned to datasets/fisher (smokes supplied a separate temporary cache). No scientific code changed after smoke snapshot."
+  },
+  "static_validation": {
+    "python_files_parsed": 45,
+    "original_or_compatibility_source_hashes_checked": 57,
+    "notebooks_with_empty_outputs": 15,
+    "canonical_adapter_help_checks": 7,
+    "launcher_protocols_audited": 32
+  },
+  "result_validation": {
+    "final_table1_summaries": 110,
+    "verified_groups_with_sample_SD": 18,
+    "recomputed_printed_cells": 36,
+    "preserved_legacy_cells": 28,
+    "updated_figure1_points": 16
+  },
+  "table_rebuild": {
+    "printed_means_and_SDs_checked": 128,
+    "matches_csv_within_float_roundoff": true,
+    "latex_compiles": true,
+    "compiled_pages": 1,
+    "overfull_boxes": 0
+  },
+  "figure_rebuild": {
+    "matches_published_render": true,
+    "test": "Exact raster sample equality at 2x resolution",
+    "dimensions_points": [
+      1008,
+      245
+    ],
+    "legacy_PE_vectors_retained": true
+  },
+  "limitations": [
+    "No full-budget training was repeated for this release.",
+    "Original P/E non-Basis seed identities and SD convention are unavailable; legacy aggregates are not claimed reproduced by current adapters.",
+    "GPU execution was not rerun for portability testing.",
+    "Original P/E Figure 1 coordinates and exact loss normalization are unavailable; original vector panels are retained.",
+    "Paper-result verification covers packaged final summary records, not unbundled model checkpoints."
+  ]
+}

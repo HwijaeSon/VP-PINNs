@@ -1,0 +1,22 @@
+{
+  "problem": "darcy",
+  "method": "varprof1",
+  "target": "analytic",
+  "seed": 102,
+  "err_u": 0.0011442457791498491,
+  "err_target": 0.009496474636477226,
+  "noise": 0.0,
+  "n_observations": 256,
+  "epochs": null,
+  "max_nfev": 400000,
+  "run_kind": "full_original_budget",
+  "is_complete_original_budget": true,
+  "completed": true,
+  "nfev": 31,
+  "njev": 30,
+  "iteration_units": "SciPy outer iteration (includes numerical Jacobian and trust-region work); not an Adam epoch",
+  "solver_status": 1,
+  "solver_success": true,
+  "solver_message": "`gtol` termination condition is satisfied.",
+  "frozen_target_sha256": "a5401b795788ed29d313891b43fc462ead195f2a7f27b8777c818487c1c855a1"
+}

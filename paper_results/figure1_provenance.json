@@ -1,0 +1,67 @@
+{
+  "figure": "Figure 1",
+  "layout": {
+    "width_points": 504,
+    "height_points": 122.2,
+    "left_legacy_width_points": 255.6,
+    "right_updated_width_points": 248.4,
+    "panel_order": [
+      "parabolic",
+      "elliptic",
+      "darcy",
+      "fisher"
+    ]
+  },
+  "operation": "Preserve original P/E vector panels, change only their x-axis labels; plot D/F final-summary metrics; no training or model evaluation in this figure builder.",
+  "published_pdf": "figure1.pdf",
+  "published_pdf_sha256": "f8ca03d095770a19bdc0409aa8045e1119cd91d893a04b8c803fe78d48dfb567",
+  "published_png": "figure1.png",
+  "published_png_sha256": "cf27601da6dbba6e651e1f35842fb3ed81d6e2ad28125685057edb1780030fcd",
+  "points_csv": "figure1_points.csv",
+  "legacy_panels": {
+    "content_stream_identical_to_original_paper_figure": true,
+    "original_vector_geometry_preserved": true,
+    "only_intended_visual_change": "x-axis text changed from loss(log) to Reported final loss",
+    "reported_loss_formula": null,
+    "plotted_seed_count": null,
+    "plotted_seed_ids": null,
+    "raw_metric_values": null,
+    "common_validation_loss_confirmed": false,
+    "qualification": "These legacy points are not asserted to be Table1 means or to share the common validation objective used in the updated panels.",
+    "source_figure": "figures/figure1_original_legacy_source.pdf",
+    "source_figure_sha256": "d35ae5e2a5cef373eda6ef065b166ff5a9f4bec76734f1c7395baf21ac25c8f1"
+  },
+  "updated_panels": {
+    "seed": 100,
+    "n_per_method": 1,
+    "methods_per_panel": 8,
+    "checkpoint": "final completed native run; not minimum-error checkpoint",
+    "aggregation": "none; one point per method per problem, single seed100",
+    "x": "Unweighted sum of stored common-validation PDE/observation/IC/BC MSE components as applicable, excluding coefficient regularization and AL penalties.",
+    "y": "err_target from the same final run as x, not err_target_analytic and not Table1 mean.",
+    "darcy": {
+      "target": "analytic",
+      "components": [
+        "pde",
+        "obs"
+      ],
+      "pde_grid": "fixed41x41 midpoint grid",
+      "state_grid": "fixed101x101 clean analytic reference"
+    },
+    "fisher": {
+      "target": "analytic_shifted",
+      "components": [
+        "pde",
+        "obs",
+        "ic",
+        "bc"
+      ],
+      "validation_points_sha256": "d73a47c81c1836826dd620c303c7c53303cf2bc851a20a419888250ae3a9da3b",
+      "overlap_caveat": "Canonical observations excluded from validation; native BPN sampling can overlap by chance."
+    },
+    "darcy_varpro_special_source": "raw_summaries/figure1/darcy/varpro/seed100.json",
+    "darcy_varpro_note": "The Figure 1 rerun reproduced the historical seed-100 coefficients and errors exactly; Table 1 retains the historical run."
+  },
+  "legacy_points": 14,
+  "updated_points": 16
+}

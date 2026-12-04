@@ -1,0 +1,77 @@
+{
+  "frozen_at": "2026-10-26T03:51:15.131795+00:00",
+  "darcy": {
+    "target": "analytic",
+    "target_spec": {
+      "name": "analytic",
+      "amplitude": 0,
+      "frequency_cycles": 3,
+      "common_truth_reference_basis": null,
+      "sine": "amplitude*sin(2*pi*frequency*x)*sin(2*pi*frequency*y)",
+      "analytic_formula": "1.1+0.75*exp(-(x-0.32)^2/0.1-(y-0.35)^2/0.13)+0.55*exp(-(x-0.73)^2/0.12-(y-0.68)^2/0.1)",
+      "analytic_bumps": [
+        [
+          0.32,
+          0.35,
+          0.75,
+          0.1,
+          0.13
+        ],
+        [
+          0.73,
+          0.68,
+          0.55,
+          0.12,
+          0.1
+        ]
+      ],
+      "gaussian_formula": null,
+      "gaussian_widths": null,
+      "state": "sin(pi*x)*sin(pi*y)",
+      "forcing": "-(kappa*laplacian(u)+grad(kappa).grad(u))"
+    }
+  },
+  "fisher": {
+    "target": "analytic_shifted",
+    "target_spec": {
+      "family": "analytic_wide",
+      "offset": 1.1,
+      "width_factor": 1.0,
+      "components": [
+        [
+          0.75,
+          0.38,
+          0.29,
+          0.1,
+          0.13
+        ],
+        [
+          0.55,
+          0.67,
+          0.74,
+          0.12,
+          0.1
+        ]
+      ]
+    }
+  },
+  "validation_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "do_not_reselect_from_validation": true,
+  "selection_seeds": [
+    42,
+    43,
+    44
+  ],
+  "search_state_sha256": "7356e68216d2db76c56045c22ecc1488e11b80e4d945a8e38a6ee5fe90f2b6a6"
+}
