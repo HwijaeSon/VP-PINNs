@@ -1,14 +1,12 @@
-# VP-PINNs
+# VP-PINNs — Table 1 experiments
 
-Code and verified result records for **VP-PINNs: Variable-Projection Physics-Informed Neural Networks for Inverse Problems**, aligned with the camera-ready manuscript dated 2026-12-04.
+Minimal runnable code for Table 1 of **VP-PINNs: Variable-Projection Physics-Informed Neural Networks for Inverse Problems**, including the final Fisher VP-PINN/Basis-PINN protocol completed on 2026-12-04.
 
-The release covers four PDE benchmarks and eight methods: VP-PINN, Basis-PINN, Vanilla PINN, weighted Vanilla, h-PINN, MultiAdam, BPN, and VarPro-F1. Darcy uses the frozen `analytic` permeability and Fisher uses the frozen `analytic_shifted` reaction rate. Both targets lie outside the reconstruction dictionary span. Parabolic and elliptic retain their original targets.
+Four problems (`parabolic`, `elliptic`, `darcy`, `fisher`) and eight methods are available: `vp`, `basis_pinn`, `vanilla`, `vanilla_weighted`, `hpinn`, `multiadam`, `bpn`, and `varprof1`.
 
-The published Table 1 includes the completed parabolic/elliptic Basis-PINN runs. Basis-PINN is described as a main baseline. The manuscript contains no correlation experiment. Target searches, experiment schedulers, computational-cost experiments, confidential reviews, and the separate experimental “Vanilla + VP only” Fisher run are not release entry points or published results here.
+## Install
 
-## Installation
-
-The checked environment is Linux with Python 3.12. Exact installed package versions are recorded in `environment.json` and `requirements.txt`.
+Python 3.12 was used for validation. Use a PyTorch build compatible with your GPU when needed.
 
 ```bash
 python -m venv .venv
@@ -16,84 +14,63 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Use a PyTorch installation compatible with your CUDA environment for GPU training. VarPro-F1 uses the CPU. Short CPU execution checks are available for every method; they are not accuracy results.
+## Run
 
-## Run one experiment
+Each command runs one method and seed. Neural runs use 400,000 state updates. VarPro-F1 uses native stopping criteria and a maximum of 400,000 nonlinear least-squares function evaluations, which are not Adam updates.
 
 ```bash
-# Inspect the complete method/benchmark matrix without training.
+# List all 32 combinations, or inspect a command without running it.
 python run_experiment.py --list
+python run_experiment.py --problem fisher --method vp --seed 100 --dry-run
 
-# Print the exact command and frozen settings without executing it.
-python run_experiment.py --problem fisher --method vanilla --seed 100 --dry-run
+# Short CPU execution check, not an accuracy result.
+python run_experiment.py --problem fisher --method vp --seed 100 --smoke
 
-# Check the corrected independent-target-MLP Fisher path on CPU.
-python run_experiment.py --problem fisher --method vanilla --seed 100 --smoke
-
-# Full runs use the paper's 400,000-update budget.
-python run_experiment.py --problem darcy --method vp --seed 100 --device cuda:0
-python run_experiment.py --problem fisher --method basis_pinn --seed 100 --device cuda:0
-python run_experiment.py --problem parabolic --method basis_pinn --seed 100 --device cuda:0
-python run_experiment.py --problem elliptic --method basis_pinn --seed 100 --device cuda:0
-
-# VarPro-F1 has native stopping criteria and a 400,000-function-evaluation cap.
-# Function evaluations are not Adam updates.
-python run_experiment.py --problem darcy --method varprof1 --seed 100
+# Full runs. CUDA_VISIBLE_DEVICES selects the physical GPU.
+CUDA_VISIBLE_DEVICES=0 python run_experiment.py --problem fisher --method vp --seed 100 --device cuda:0
+CUDA_VISIBLE_DEVICES=0 python run_experiment.py --problem fisher --method basis_pinn --seed 100 --device cuda:0
+python run_experiment.py --problem elliptic --method varprof1 --seed 100
 ```
 
-Public method names are `vp`, `basis_pinn`, `vanilla`, `vanilla_weighted`, `hpinn`, `multiadam`, `bpn`, and `varprof1`. Results go to `outputs/<problem>/<method>/seed<seed>/`; smoke runs have a separate suffix. Existing nonempty output directories are rejected. `--output` can select a new directory. Generated Fisher finite-difference reference data are cached under `datasets/fisher/`, with a file lock for concurrent preparation.
+Use another problem/method with the same entry point. Results go to `outputs/<problem>/<method>/seed<seed>/`; smoke outputs have a separate suffix. Existing nonempty directories are protected. `--output` selects another directory. Fisher reference data are generated locally and cached in `datasets/fisher/` with a file lock. No private experiment directory or external dataset is needed.
 
-Each command runs exactly one method and seed. There is no background scheduler or automatic GPU allocation. To select a physical GPU, set `CUDA_VISIBLE_DEVICES` and use the corresponding logical PyTorch device. Simultaneous runs must use distinct output directories.
-
-## Scientific protocol and result provenance
-
-| Published result group | Seeds | Provenance |
-| --- | --- | --- |
-| Darcy, all eight methods | 100–102 | Final summaries; mean and sample SD |
-| Fisher, all eight methods | 100–109 | Final summaries; mean and sample SD |
-| Parabolic/Elliptic, Basis-PINN | 100–102 | Final summaries; mean and sample SD |
-| Parabolic/Elliptic, other seven methods | Original seed IDs unavailable | Original reported three-run aggregates retained in the paper |
-
-The unified adapters provide runnable new P/E comparisons, but **do not establish exact reproduction of the retained legacy P/E aggregates**. They must not be described as paired seedwise comparisons with those aggregates. Original notebook definitions are retained under `source/` so implementation history remains inspectable. See [experiment protocols](docs/experiment_protocols.md) for adapter differences, including elliptic MultiAdam and VarPro-F1, and [result provenance](docs/results_provenance.md) for the evidence behind each published entry.
-
-Vanilla and weighted Vanilla use independent target MLPs in the corrected Fisher implementation. Basis-PINN uses the VP target dictionary and coefficient objective but learns coefficients with Adam (projected Adam for nonnegative Darcy/Fisher coefficients). VP eliminates that block with a least-squares or NNLS solve. Other baselines preserve their method-specific representations; they are not all basis-matched controls.
-
-The launcher fixes the current Table 1 conditions. It does not expose target selection, reduced observation counts, modified regularization, or timing budgets. Low-level adapters retain some historical options to avoid rewriting tested scientific code; commands for the current paper should go through `run_experiment.py`.
-
-## Published tables and figures
+Use seeds 100–102 for Darcy and Parabolic/Elliptic Basis-PINN, and 100–109 for Fisher. Seeds 100–102 also support new comparisons for the other Parabolic/Elliptic methods, subject to the provenance limits below.
 
 ```bash
-# Verify packaged final summaries, sample SDs, rounded Table 1 values, and Figure 1 points.
-python paper_results/verify_results.py
+# Aggregate your complete runs: state/target mean and sample SD.
+python aggregate_results.py
 
-# Rebuild Table 1 LaTeX from the published numerical records.
-python tools/build_table1.py --output outputs/table1.tex
-
-# Rebuild Figure 1 from the retained original P/E vector panels and D/F seed-100 points.
-python -m pip install -r requirements-figures.txt
-python tools/build_figure1.py --output-dir outputs/figure1
+# Require all planned seeds in all 32 groups.
+python aggregate_results.py --require-complete
 ```
 
-Figure 1 retains the original P/E reported-loss panels because their underlying point coordinates, seed IDs, and loss normalization were not supplied. Its updated D/F panels contain final seed-100 results for all eight methods, using unweighted common validation MSEs; they are not the Table 1 seed means. The Darcy VarPro-F1 point was obtained by a rerun that reproduced the original final coefficients and errors. See the bundled figure provenance before interpreting cross-panel comparisons.
+Aggregation reports `n/planned_n`, excludes no completed seed based on accuracy, and rejects partial/smoke summaries. `table1_reference.csv` contains the manuscript's reported values for comparison; it is not generated training output. Its `varpro` rows correspond to the launcher method `varprof1`.
 
-The manuscript's original parabolic robustness table is included as a retained legacy table with its original source; no missing seed-level robustness evidence is invented, and no cancelled additional experiments are presented as completed.
+## Fixed Table 1 settings
 
-## Validation
+- **Targets:** Parabolic/Elliptic retain their original targets. Darcy `analytic` and Fisher `analytic_shifted` are frozen analytic targets outside the reconstruction span; see `configs/frozen_targets.json`.
+- **Fisher VP/Basis:** fixed 8×8 positive partition-of-unity RBFs with floor 0.5; unit PDE/observation/IC/BC MSE weights; no warmup or coefficient regularization; 400k updates. State Adam starts at `1e-3` with one cosine decay to `1e-5`. VP solves NNLS each update. Basis coefficients use Adam (`5e-3` to `1e-5`) and nonnegative projection. Data, state initialization and training points match corrected unweighted Vanilla seed by seed.
+- **Vanilla/weighted Vanilla:** independent state and target MLPs. Fisher's target is `0.5 + softplus(MLP(x,y))`, with no basis-coefficient penalty. Weighted Fisher uses PDE weight 1 and observation/IC/BC weights 100.
+- **Darcy VP/Basis:** 8×8 RBFs, no coefficient penalty, PDE/observation weights 1/100, constant state/coefficient rate `1e-3`.
+- **Parabolic/Elliptic VP/Basis:** 5×5/48×48 sine dictionaries, ridge `1e-6`, constant state/coefficient Adam rate `1e-4`. Native half-MSE conventions are preserved.
+- **Other methods:** method-specific representations and optimizers are retained. BPN and VarPro-F1 are not same-basis optimization-only controls. Fisher BPN retains its native observation sampler; Fisher h-PINN uses the documented Parabolic augmented-Lagrangian adaptation.
 
-All 32 benchmark/method combinations passed short CPU execution checks from a relocated copy. Packaged summaries and Table 1 values were verified, the rebuilt table compiled, and the rebuilt Figure 1 matched the published raster exactly. These checks do not replace full-budget or GPU reproduction. See [validation records](docs/release_validation.json).
+Point sets remain fixed within each run and are used in full. The canonical Fisher dataset uses 1,200 observations with 1% Gaussian noise, fixed across training seeds; for methods using this shared dataset, SD describes training variation rather than independent noise realizations. BPN retains its seed-dependent native observation and noise sampler. Fisher state error is evaluated at `T=1`; target error uses bilinear interpolation of the reference target. `err_target_analytic`, when logged, is a different metric from Table 1.
 
-## Layout
+## Provenance and reproduction limits
 
-```text
-run_experiment.py        One-run entry point with frozen Table 1 defaults
-configs/                Frozen targets and audited protocol inventory
-experiments/            Scientific adapters and their required helpers
-source/                 Supplied scientific cores and notebook definitions
-paper_results/          Published values, sanitized final summaries, figure assets
-tools/                  Table and figure rebuilding tools
-docs/                   Protocol, provenance, and release notes
-outputs/                Generated runs (ignored by Git)
-datasets/               Generated reference data (ignored by Git)
-```
+Darcy/Fisher and Parabolic/Elliptic Basis-PINN have verified final per-seed records. Other Parabolic/Elliptic entries retain the original three-run aggregates; original seed IDs and the original SD convention are unavailable. New runs do **not** establish exact reproduction of those legacy aggregates.
 
-This directory can be copied into the intended Git repository. It contains no checkpoints, generated training datasets, historical search queues, or local account configuration. The original scientific source files and attribution comments are preserved. This export does not assign a new license or invent author/citation metadata.
+Legacy Elliptic MultiAdam detaches the known coefficient when assembling its divergence term; this original behavior is retained for code reproduction. It differs from differentiating the full continuous variable-coefficient operator. Native Elliptic VarPro-F1 uses 1% observation noise with its original sampler. These legacy settings are not a newly verified common-protocol rerun.
+
+The Fisher protocol was selected after the seed-100 diagnostic. Seed 100 remains in the ten-seed reported aggregate; it is not an independent holdout. Device/library differences can change numerical trajectories.
+
+All 32 problem/method combinations passed short CPU execution checks from a relocated copy. Fisher VP/Basis also matched the frozen experiment implementation exactly over three CPU updates. These are execution and equivalence checks, not new full-budget accuracy runs.
+
+## Files
+
+`run_experiment.py` is the supported entry point; `aggregate_results.py` summarizes outputs. `experiments/` holds adapters and `source/` holds original scientific definitions. Twelve notebooks are runtime dependencies: loaders extract definitions without executing their training cells. Keep the nested VarPro `vendor` and Fisher `fisher_core` packages.
+
+Paper sources/PDFs, Figure 1 generation, appendix experiments, searches, schedulers, checkpoints and generated datasets are excluded. The cost profiler in `rebuttal_timing.py` is replaced by inert compatibility contexts. Low-level historical modules remain implementation dependencies; the fixed public launcher exposes only Table 1 runs.
+
+Source attribution and the supplied VarPro citation are preserved. This release does not assign a new license or author metadata.

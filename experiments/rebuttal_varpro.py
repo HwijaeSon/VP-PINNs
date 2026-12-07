@@ -88,12 +88,8 @@ def load_module(args):
     sys.path.insert(0,str(VENDOR))
     filename={'fisher':'fisher_kpp','darcy':'darcy','parabolic':'parabolic','elliptic':'elliptic'}[args.problem]+'_varpro_f1.py'
     path=VENDOR/filename;tree=ast.parse(path.read_text())
-    # The native elliptic source hardcodes 1% noise. Controlled experiments
-    # instead apply the common observation transformation exactly once below.
-    if args.problem=='elliptic':
-        for node in ast.walk(tree):
-            if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='observation_noise' for t in node.targets):
-                node.value=ast.Constant(0.)
+    # Elliptic retains the supplied script's 1% observation noise, including
+    # its native seed and scale. Do not rewrite or apply a second corruption.
     replacement=None
     if args.problem=='darcy':
         from darcy_runner import load_notebook,Target
@@ -120,7 +116,7 @@ def load_module(args):
             kw['max_observations']=args.n_observations or 1200
             return old_cls(*a,**kw)
         module.TrainConfig=train_config
-    elif args.problem in ('elliptic','parabolic'):
+    elif args.problem=='parabolic':
         core=module.original;old_build=core.build_training_sets
         def build(cfg,data,device):
             cfg.use_full_observation=args.n_observations is None;cfg.n_obs=args.n_observations or 1024
@@ -160,6 +156,8 @@ def main():
             expected_spec=CANDIDATES[args.target]
         if freeze[args.problem]['target_spec']!=expected_spec:p.error('Frozen target formula mismatch')
     if args.problem in ('parabolic','elliptic') and args.target!='original':p.error('Source problems retain original truth')
+    if args.problem=='elliptic' and (args.noise!=0.01 or args.n_observations is not None):
+        p.error('Native Elliptic VarPro uses 1% observation noise and all observations; pass --noise 0.01 without --n-observations')
     if args.problem=='darcy' and (args.noise!=0 or args.n_observations not in (None,256)):p.error('Darcy VarPro robustness not in this protocol')
     if args.compute_budget_from_summary:
         ref=json.loads(args.compute_budget_from_summary.read_text())
@@ -202,6 +200,8 @@ def main():
         completed=True,algorithm_version=VERSION,execution_device='cpu',wall_seconds=elapsed,
         **(solver.record if solver is not None else {'timing_enabled': False, 'native_solver_summary': metrics['solver']}))
     summary['frozen_target_sha256']=hashlib.sha256(args.frozen_target.read_bytes()).hexdigest() if args.frozen_target else None
+    if args.problem=='elliptic':
+        summary['observation_noise_protocol']='Native supplied script: Gaussian sigma=0.01*max(abs(clean observations)), CPU generator seed=run seed; applied once'
     if args.smoke_test:summary['is_complete_original_budget']=False
     manifest=dict(problem=args.problem,method='varprof1',target=args.target,seed=args.seed,algorithm_version=VERSION,
         source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (path,VENDOR/'common.py')},

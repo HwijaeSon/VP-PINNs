@@ -85,7 +85,20 @@ class NeuralSourceStepper(SourceStepper):
                 n_groups=3,lr=1e-4,betas=(.99,.99)),args.problem)
             self.coeff_optimizer=torch.optim.Adam(self.nn.parameters(),lr=1e-4)
             self.initial_state_hash=state_hash(self.model)
-        self.representation_version='source_native_baselines_v1'
+        self.representation_version=(
+            'source_native_elliptic_multiadam_v1'
+            if args.problem=='elliptic' and args.method=='multiadam'
+            else 'source_native_baselines_v1')
+
+    def operator(self,points):
+        if self.args.problem=='elliptic' and self.args.method=='multiadam':
+            # The supplied notebook evaluates c_pde before enabling coordinate
+            # gradients. Retain that behavior for its legacy Table 1 protocol.
+            # This omits grad(c) in the flux derivative; it is not a PDE fix.
+            detached=points.detach()
+            coefficient=self.native.exact_c(detached[:,0],detached[:,1]).reshape(-1,1)
+            return self.native.state_operator(self.model,points,coefficient)[1]
+        return super().operator(points)
 
     def loss_terms(self,train,solve=False):
         _,terms=super().loss_terms(train,solve=False)
@@ -153,7 +166,7 @@ class NeuralSourceStepper(SourceStepper):
     def protocol_metadata(self):
         layers=[(m.in_features,m.out_features) for m in self.nn.modules() if isinstance(m,torch.nn.Linear)]
         return {'representation_version':self.representation_version,'target_representation':'mlp',
-            'algorithm_version':('elliptic_multiadam_divergence_v2' if self.args.method=='multiadam' and self.args.problem=='elliptic' else 'source_native_baselines_v1'),
+            'algorithm_version':('elliptic_multiadam_native_detached_coefficient_v1' if self.args.method=='multiadam' and self.args.problem=='elliptic' else 'source_native_baselines_v1'),
             'native_basis_size':None,'native_basis_family':'neural_network',
             'target_mlp_layers':layers,'native_notebook':str(self.native_path.relative_to(ROOT)),
             'native_notebook_sha256':hashlib.sha256(self.native_path.read_bytes()).hexdigest(),
@@ -164,7 +177,7 @@ class NeuralSourceStepper(SourceStepper):
             'al_current_mu':self.mu if self.args.method=='hpinn' else None,
             'budget_extension_protocol':'Continue original learning rates; hPINN holds last scheduled mu/lambda after400000 updates',
             'training_update_unit':'one state optimizer update plus the associated target optimizer/multiplier work',
-            'native_operator_correction':('Elliptic MultiAdam notebook passed a detached c_pde into divergence differentiation, omitting grad(c). Adapter uses the common correct divergence operator; native optimizer, architecture and loss weights are retained.'
+            'native_operator_behavior':('Legacy compatibility: the supplied Elliptic MultiAdam notebook passes detached c_pde into divergence differentiation, omitting grad(c). This adapter preserves that known behavior; it is not a corrected PDE discretization.'
                 if self.args.method=='multiadam' and self.args.problem=='elliptic' else None),
             'sampling_noise_protocol':'Shared source benchmark sampler; observation noise generator seed+100000'}
 

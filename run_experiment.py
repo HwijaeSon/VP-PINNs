@@ -28,7 +28,7 @@ def build_command(problem, method, seed, device, output, data_root, smoke=False)
         args = ['--problem', problem, '--method', 'varprof1', '--target', TARGETS[problem],
                 '--seed', str(seed), '--device', 'cpu', '--output', str(output),
                 '--frozen-target', str(freeze), '--data-root', str(data_root),
-                '--noise', '0.01' if problem == 'fisher' else '0', '--max-nfev', '400000']
+                '--noise', '0.01' if problem in ('fisher', 'elliptic') else '0', '--max-nfev', '400000']
         if problem == 'fisher':
             args += ['--n-observations', '1200']
         if smoke:
@@ -58,6 +58,13 @@ def build_command(problem, method, seed, device, output, data_root, smoke=False)
             args += ['--source-protocol']
         if smoke:
             args += ['--smoke-test']
+    elif problem == 'fisher' and method in ('vp', 'basis_pinn'):
+        script = 'fisher_matched_vanilla.py'
+        args = ['--method', method, '--seed', str(seed), '--device', device,
+                '--output', str(output), '--frozen-target', str(freeze),
+                '--data-root', str(data_root)]
+        if smoke:
+            args += ['--smoke-steps', '3']
     else:
         script = ('fisher_mlp_baseline.py' if method in ('vanilla', 'vanilla_weighted')
                   else 'fisher_extra_baselines.py' if method in ('hpinn', 'multiadam', 'bpn')
