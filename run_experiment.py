@@ -18,6 +18,16 @@ ROOT = Path(__file__).resolve().parent
 PROBLEMS = ('parabolic', 'elliptic', 'darcy', 'fisher')
 METHODS = ('vp', 'basis_pinn', 'vanilla', 'vanilla_weighted', 'hpinn', 'multiadam', 'bpn', 'varprof1')
 TARGETS = dict(parabolic='original', elliptic='original', darcy='analytic', fisher='analytic_shifted')
+SEEDS = dict(parabolic=(42, 43, 44), elliptic=(42, 43, 44),
+             darcy=(100, 101, 102), fisher=tuple(range(100, 110)))
+
+
+def result_provenance(problem, method):
+    if (problem in ('darcy', 'fisher') or method == 'basis_pinn'
+            or problem == 'elliptic' and method in ('multiadam', 'varprof1')):
+        return 'verified final per-seed summaries'
+    return ('retained original three-run aggregate; seeds confirmed by the original '
+            'experiment authors; individual records and original SD convention unavailable')
 
 
 def build_command(problem, method, seed, device, output, data_root, smoke=False):
@@ -28,7 +38,7 @@ def build_command(problem, method, seed, device, output, data_root, smoke=False)
         args = ['--problem', problem, '--method', 'varprof1', '--target', TARGETS[problem],
                 '--seed', str(seed), '--device', 'cpu', '--output', str(output),
                 '--frozen-target', str(freeze), '--data-root', str(data_root),
-                '--noise', '0.01' if problem in ('fisher', 'elliptic') else '0', '--max-nfev', '400000']
+                '--noise', '0.01' if problem == 'fisher' else '0', '--max-nfev', '400000']
         if problem == 'fisher':
             args += ['--n-observations', '1200']
         if smoke:
@@ -83,7 +93,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--problem', choices=PROBLEMS)
     parser.add_argument('--method', choices=METHODS)
-    parser.add_argument('--seed', type=int, default=100)
+    parser.add_argument('--seed', type=int,
+                        help='Default: 42 for Parabolic/Elliptic, 100 for Darcy/Fisher')
     parser.add_argument('--device', default='cuda:0', help='PyTorch device; VarPro-F1 always uses CPU')
     parser.add_argument('--output', type=Path, help='New output directory; existing results are never overwritten')
     parser.add_argument('--data-root', type=Path, default=ROOT / 'datasets/fisher', help='Generated Fisher reference-data cache')
@@ -93,14 +104,13 @@ def main():
     args = parser.parse_args()
     if args.list:
         print(json.dumps([dict(problem=p, method=m, target=TARGETS[p],
-            reported_seeds=list(range(100, 110 if p == 'fisher' else 103))
-                if p in ('darcy', 'fisher') or m == 'basis_pinn' else None,
-            provenance='verified final summaries' if p in ('darcy', 'fisher') or m == 'basis_pinn'
-                       else 'retained legacy aggregate; original seed IDs unavailable')
+            reported_seeds=list(SEEDS[p]), provenance=result_provenance(p, m))
             for p in PROBLEMS for m in METHODS], indent=2))
         return
     if args.problem is None or args.method is None:
         parser.error('--problem and --method are required unless --list is used')
+    if args.seed is None:
+        args.seed = SEEDS[args.problem][0]
     if args.seed < 0:
         parser.error('--seed must be nonnegative')
     device = 'cpu' if args.smoke else args.device

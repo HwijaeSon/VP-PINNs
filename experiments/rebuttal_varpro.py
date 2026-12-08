@@ -88,8 +88,8 @@ def load_module(args):
     sys.path.insert(0,str(VENDOR))
     filename={'fisher':'fisher_kpp','darcy':'darcy','parabolic':'parabolic','elliptic':'elliptic'}[args.problem]+'_varpro_f1.py'
     path=VENDOR/filename;tree=ast.parse(path.read_text())
-    # Elliptic retains the supplied script's 1% observation noise, including
-    # its native seed and scale. Do not rewrite or apply a second corruption.
+    # Elliptic uses clean observations; the corrected native script has
+    # observation_noise=0. Do not rewrite its sampler or add corruption.
     replacement=None
     if args.problem=='darcy':
         from darcy_runner import load_notebook,Target
@@ -156,8 +156,8 @@ def main():
             expected_spec=CANDIDATES[args.target]
         if freeze[args.problem]['target_spec']!=expected_spec:p.error('Frozen target formula mismatch')
     if args.problem in ('parabolic','elliptic') and args.target!='original':p.error('Source problems retain original truth')
-    if args.problem=='elliptic' and (args.noise!=0.01 or args.n_observations is not None):
-        p.error('Native Elliptic VarPro uses 1% observation noise and all observations; pass --noise 0.01 without --n-observations')
+    if args.problem=='elliptic' and (args.noise!=0. or args.n_observations is not None):
+        p.error('Corrected Elliptic VarPro uses clean observations and all observations; pass --noise 0 without --n-observations')
     if args.problem=='darcy' and (args.noise!=0 or args.n_observations not in (None,256)):p.error('Darcy VarPro robustness not in this protocol')
     if args.compute_budget_from_summary:
         ref=json.loads(args.compute_budget_from_summary.read_text())
@@ -193,17 +193,20 @@ def main():
     metrics=json.loads((args.output/'native/metrics.json').read_text())
     error_key={'fisher':'err_r','darcy':'err_k','elliptic':'err_f','parabolic':'err_f'}[args.problem]
     kind='cpu_smoke' if args.smoke_test else 'compute_profile' if args.profile_only else 'matched_compute_budget' if args.max_compute_seconds is not None else 'full_original_budget'
+    algorithm_version='elliptic_varpro_noise0_v2' if args.problem=='elliptic' else VERSION
     summary=dict(problem=args.problem,method='varprof1',target=args.target,seed=args.seed,
         err_u=metrics['err_u'],err_target=metrics[error_key],noise=args.noise,n_observations=args.n_observations,
         epochs=None,max_nfev=args.max_nfev,run_kind=kind,
         is_complete_original_budget=not args.smoke_test and args.max_compute_seconds is None,
-        completed=True,algorithm_version=VERSION,execution_device='cpu',wall_seconds=elapsed,
+        completed=True,algorithm_version=algorithm_version,execution_device='cpu',wall_seconds=elapsed,
         **(solver.record if solver is not None else {'timing_enabled': False, 'native_solver_summary': metrics['solver']}))
     summary['frozen_target_sha256']=hashlib.sha256(args.frozen_target.read_bytes()).hexdigest() if args.frozen_target else None
     if args.problem=='elliptic':
-        summary['observation_noise_protocol']='Native supplied script: Gaussian sigma=0.01*max(abs(clean observations)), CPU generator seed=run seed; applied once'
+        summary['observation_noise_protocol']='Corrected Table 1 protocol: clean observations (noise=0); native sampler unchanged'
+        summary['native_objective']=metrics['solver']['cost']
+        summary['native_objective_definition']='SciPy cost=0.5*||residual||^2: weighted PDE/Neumann-BC/observation MSEs plus weight_pde*ridge*||coefficients||^2, all multiplied by 0.5'
     if args.smoke_test:summary['is_complete_original_budget']=False
-    manifest=dict(problem=args.problem,method='varprof1',target=args.target,seed=args.seed,algorithm_version=VERSION,
+    manifest=dict(problem=args.problem,method='varprof1',target=args.target,seed=args.seed,algorithm_version=algorithm_version,
         source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (path,VENDOR/'common.py')},
         frozen_target_sha256=hashlib.sha256(args.frozen_target.read_bytes()).hexdigest() if args.frozen_target else None,
         args={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},

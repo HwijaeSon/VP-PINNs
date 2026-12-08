@@ -6,15 +6,20 @@ import json
 import math
 from pathlib import Path
 import statistics
-from run_experiment import METHODS, PROBLEMS
+from run_experiment import METHODS, PROBLEMS, SEEDS
 
 ROOT = Path(__file__).resolve().parent
+CORRECTED_VERSIONS = {
+    ('elliptic', 'multiadam'): 'elliptic_multiadam_full_divergence_v2',
+    ('elliptic', 'varprof1'): 'elliptic_varpro_noise0_v2',
+    ('fisher', 'bpn'): 'fisher_bpn_basis8_v2',
+}
 
 
 def collect(output_root):
     rows = []
     for problem in PROBLEMS:
-        seeds = list(range(100, 110 if problem == 'fisher' else 103))
+        seeds = SEEDS[problem]
         for method in METHODS:
             values, completed_seeds = [], []
             for seed in seeds:
@@ -39,6 +44,9 @@ def collect(output_root):
                           and summary.get('run_kind') == 'full_original_budget')))
                 if not complete:
                     raise ValueError(f'Partial/smoke summary cannot be aggregated: {directory}')
+                expected_version = CORRECTED_VERSIONS.get((problem, method))
+                if expected_version and summary.get('algorithm_version') != expected_version:
+                    raise ValueError(f'Outdated experiment protocol: {directory}; expected {expected_version}')
                 pair = [float(summary[k]) for k in ('err_u', 'err_target')]
                 if not all(math.isfinite(value) and value >= 0 for value in pair):
                     raise ValueError(f'Nonfinite or invalid final error: {directory}')
@@ -69,7 +77,7 @@ def main():
     complete = sum(row['n'] == row['planned_n'] for row in rows)
     print(f'{complete}/32 groups complete. Results: {args.output}')
     print('SD is sample SD (ddof=1); blank when fewer than two runs exist.')
-    print('Legacy non-Basis P/E seed IDs are unknown; new runs do not verify their published aggregates.')
+    print('Original P/E seeds were confirmed by the experiment authors; retained legacy aggregates lack individual records and an independently verified SD convention.')
     if args.require_complete and complete != 32:
         raise SystemExit(2)
 

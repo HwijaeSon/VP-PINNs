@@ -27,7 +27,7 @@ from fisher_runner import ROOT,SOURCE,CANDIDATES,target_reaction,replace_target,
 from fisher_core.models import state_derivatives
 from rebuttal_timing import NullTiming,profile_steps,cpu_clock_metadata
 
-VERSIONS={'hpinn':'fisher_hpinn_al_v1','multiadam':'fisher_multiadam_timed_v1','bpn':'fisher_bpn_timed_v1'}
+VERSIONS={'hpinn':'fisher_hpinn_al_v1','multiadam':'fisher_multiadam_timed_v1','bpn':'fisher_bpn_basis8_v2'}
 HPINN_ORIGIN={'notebook':str(ROOT/'source/aaai/parabolic/parabolic_comparison_4loss_42__vpmatched.ipynb'),
  'outer_rounds':40,'mu_initial':.1,'mu_multiplier':1.2,
  'assumption':'Fisher AL code and AL hyperparameters were not supplied. The time-dependent parabolic AL objective and40-round/.1/1.2 schedule are borrowed once without performance tuning; Fisher MLPs/data/loss normalization/LRs and400k budget are retained. This is a corrected documented baseline, not reproduction of an unavailable historical Fisher AL run.',
@@ -263,9 +263,9 @@ def extra_metadata(args,s):
         result.update(hpinn_protocol_origin=HPINN_ORIGIN,hpinn_protocol_assumption=HPINN_ORIGIN['assumption'],
             final_mu=s.mu,final_al_round=s.round,final_multiplier_mean_abs=float(s.lambda_obs.abs().mean()))
     if args.method=='bpn':
-        result.update(native_basis_size=12,outer_updates=s.outer_updates,hypergradient_calls=s.hypergradient_calls,
+        result.update(native_basis_size=s.native.n_basis,outer_updates=s.outer_updates,hypergradient_calls=s.hypergradient_calls,
             phase_steps={'warmup':min(s.steps,s.bpn.warmup_epochs),'inner':max(0,s.steps-s.bpn.warmup_epochs)},
-            accuracy_reuse_note='Original BPN target/data/network/optimizers/hypergradient and5000+7900*50 schedule preserved; inherited tensor-grid sampling quirk retained.',
+            accuracy_reuse_note='BPN reconstruction basis matched to VP/Basis at8x8; original frozen target/data/network/optimizers/hypergradient and5000+7900*50 schedule preserved; inherited tensor-grid sampling quirk retained.',
             native_config=s.native_config)
     if args.method=='multiadam':result['accuracy_reuse_note']='Supplied MLP MultiAdam3group LR0.0003 plus reaction Adam LR0.001, weights20/10/1, source initialization/sampling retained.'
     return result

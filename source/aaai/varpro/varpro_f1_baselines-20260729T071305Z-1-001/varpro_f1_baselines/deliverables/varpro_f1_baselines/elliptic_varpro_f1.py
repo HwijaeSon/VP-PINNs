@@ -53,12 +53,12 @@ def run(
         print_every=500,
         plot_every=5000,
         checkpoint_every=5000,
-        output_dir="vp_elliptic_42_k50_noise1",
+        output_dir="vp_elliptic_42_k50_noise0",
         dtype="float32",
         smoke_test=smoke_test,
     )
     max_mode = 48
-    observation_noise = 0.01
+    observation_noise = 0.0
     reference_adam_per_ls = 50
     if smoke_test:
         config.apply_smoke_test()
@@ -69,8 +69,8 @@ def run(
     device = torch.device("cpu")
     data = original.make_problem_data(config, device)
     train = original.build_training_sets(config, data, device)
-    # Reproduce the pointwise Gaussian observation corruption used by the
-    # active k=50/noise=1% notebook cell.
+    # The corrected Table 1 comparison uses clean observations. Keep the
+    # original corruption formula available, disabled by observation_noise=0.
     if observation_noise > 0.0:
         generator = torch.Generator(device="cpu")
         generator.manual_seed(config.seed)

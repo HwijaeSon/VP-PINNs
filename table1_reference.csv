@@ -1,34 +1,34 @@
 problem,method,metric,mean_as_printed,sd_as_printed,mean_unrounded,sample_sd_unrounded,n,dispersion,provenance,rank_macro,dagger
 parabolic,vanilla,err_u,0.040999999999999995,0.0229,,,3,original reported SD,unchanged prior camera-ready result,res,False
 parabolic,hpinn,err_u,0.042699999999999995,0.0024,,,3,original reported SD,unchanged prior camera-ready result,res,False
-parabolic,vanilla_weighted,err_u,0.00436,0.000294,,,3,original reported SD,unchanged prior camera-ready result,bestres,False
+parabolic,vanilla_weighted,err_u,0.00436,0.000294,,,3,original reported SD,unchanged prior camera-ready result,secondres,False
 parabolic,multiadam,err_u,1.0,0.00788,,,3,original reported SD,unchanged prior camera-ready result,res,True
 parabolic,bpn,err_u,0.00717,0.00719,,,3,original reported SD,unchanged prior camera-ready result,res,False
-parabolic,varpro,err_u,0.795,0.0115,,,3,original reported SD,unchanged prior camera-ready result,res,True
-parabolic,basis_pinn,err_u,0.004777,0.001281,,,3,sample SD,unchanged prior camera-ready result,secondres,False
+parabolic,varprof1,err_u,0.795,0.0115,,,3,original reported SD,unchanged prior camera-ready result,res,True
+parabolic,basis_pinn,err_u,0.003493,0.0002116,0.003492941070968906,0.00021155368084487504,3,sample SD (ddof=1),verified full-budget seed-aligned runs; all three fixed seeds retained,bestres,False
 parabolic,vp,err_u,0.00619,0.0035,,,3,original reported SD,unchanged prior camera-ready result,res,False
 elliptic,vanilla,err_u,0.0125,0.00579,,,3,original reported SD,unchanged prior camera-ready result,secondres,False
 elliptic,hpinn,err_u,0.0125,0.00152,,,3,original reported SD,unchanged prior camera-ready result,secondres,False
 elliptic,vanilla_weighted,err_u,0.0131,0.00141,,,3,original reported SD,unchanged prior camera-ready result,res,False
-elliptic,multiadam,err_u,0.35400000000000004,0.45,,,3,original reported SD,unchanged prior camera-ready result,res,False
+elliptic,multiadam,err_u,0.04205,0.04008,0.04204917016128699,0.04007693830961242,3,sample SD (ddof=1),verified full-budget seed-aligned runs; all three fixed seeds retained,res,False
 elliptic,bpn,err_u,0.6190000000000001,0.00035,,,3,original reported SD,unchanged prior camera-ready result,res,True
-elliptic,varpro,err_u,0.21600000000000003,0.0174,,,3,original reported SD,unchanged prior camera-ready result,res,False
-elliptic,basis_pinn,err_u,0.08454,0.06986,,,3,sample SD,unchanged prior camera-ready result,res,False
+elliptic,varprof1,err_u,0.02105,0.02814,0.02105469810519802,0.02814086183232476,3,sample SD (ddof=1),verified full-budget seed-aligned runs; all three fixed seeds retained,res,False
+elliptic,basis_pinn,err_u,0.03278,0.03728,0.03278453120340904,0.03727629792367965,3,sample SD (ddof=1),verified full-budget seed-aligned runs; all three fixed seeds retained,res,False
 elliptic,vp,err_u,0.0085,0.00401,,,3,original reported SD,unchanged prior camera-ready result,bestres,False
 darcy,vanilla,err_u,0.005324,0.001817,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,hpinn,err_u,0.003528,0.00019370000000000002,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,vanilla_weighted,err_u,0.0009622000000000001,0.0001151,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,multiadam,err_u,0.036000000000000004,0.030920000000000003,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,bpn,err_u,0.0020910000000000004,0.00019170000000000002,,,3,sample SD,unchanged prior camera-ready result,res,False
-darcy,varpro,err_u,0.001263,0.00010520000000000001,,,3,sample SD,unchanged prior camera-ready result,res,False
+darcy,varprof1,err_u,0.001263,0.00010520000000000001,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,basis_pinn,err_u,0.0007038000000000001,0.00011870000000000001,,,3,sample SD,unchanged prior camera-ready result,secondres,False
 darcy,vp,err_u,9.519000000000002e-05,5.796000000000001e-05,,,3,sample SD,unchanged prior camera-ready result,bestres,False
 fisher,vanilla,err_u,0.003017,0.0003284,,,10,sample SD,unchanged prior camera-ready result,res,False
 fisher,hpinn,err_u,0.005934,0.0006437000000000001,,,10,sample SD,unchanged prior camera-ready result,res,False
 fisher,vanilla_weighted,err_u,0.009807,0.001477,,,10,sample SD,unchanged prior camera-ready result,res,False
 fisher,multiadam,err_u,0.5403,0.14730000000000001,,,10,sample SD,unchanged prior camera-ready result,res,True
-fisher,bpn,err_u,0.23420000000000002,0.04838,,,10,sample SD,unchanged prior camera-ready result,res,False
-fisher,varpro,err_u,0.4021,0.004592,,,10,sample SD,unchanged prior camera-ready result,res,False
+fisher,bpn,err_u,0.2504,0.214,0.25040091574192047,0.21401048175685725,10,sample SD (ddof=1),verified corrected full-budget runs; all fixed seeds retained,res,False
+fisher,varprof1,err_u,0.4021,0.004592,,,10,sample SD,unchanged prior camera-ready result,res,False
 fisher,basis_pinn,err_u,0.001641,6.531e-05,0.0016408353694714606,6.530558476024089e-05,10,sample SD,new matched Fisher final summaries,secondres,False
 fisher,vp,err_u,0.00151,4.893e-05,0.0015104753896594048,4.893369104023303e-05,10,sample SD,new matched Fisher final summaries,bestres,False
 parabolic,vanilla,err_target,0.266,0.142,,,3,original reported SD,unchanged prior camera-ready result,res,False
@@ -36,30 +36,30 @@ parabolic,hpinn,err_target,0.0535,0.00889,,,3,original reported SD,unchanged pri
 parabolic,vanilla_weighted,err_target,0.0442,0.0032500000000000003,,,3,original reported SD,unchanged prior camera-ready result,res,False
 parabolic,multiadam,err_target,1.0,0.00041900000000000005,,,3,original reported SD,unchanged prior camera-ready result,res,True
 parabolic,bpn,err_target,0.0212,0.0279,,,3,original reported SD,unchanged prior camera-ready result,res,False
-parabolic,varpro,err_target,0.8410000000000001,0.0244,,,3,original reported SD,unchanged prior camera-ready result,res,True
-parabolic,basis_pinn,err_target,0.01204,0.004945000000000001,,,3,sample SD,unchanged prior camera-ready result,secondres,False
+parabolic,varprof1,err_target,0.8410000000000001,0.0244,,,3,original reported SD,unchanged prior camera-ready result,res,True
+parabolic,basis_pinn,err_target,0.01339,0.001384,0.013386997704704603,0.0013838165347889047,3,sample SD (ddof=1),verified full-budget seed-aligned runs; all three fixed seeds retained,secondres,False
 parabolic,vp,err_target,0.00992,0.0020299999999999997,,,3,original reported SD,unchanged prior camera-ready result,bestres,False
 elliptic,vanilla,err_target,0.0351,0.013300000000000001,,,3,original reported SD,unchanged prior camera-ready result,res,False
 elliptic,hpinn,err_target,0.0256,0.00412,,,3,original reported SD,unchanged prior camera-ready result,res,False
 elliptic,vanilla_weighted,err_target,0.0252,0.00283,,,3,original reported SD,unchanged prior camera-ready result,secondres,False
-elliptic,multiadam,err_target,0.918,0.0184,,,3,original reported SD,unchanged prior camera-ready result,res,True
+elliptic,multiadam,err_target,0.06019,0.05689,0.060187678784132004,0.05689068256980276,3,sample SD (ddof=1),verified full-budget seed-aligned runs; all three fixed seeds retained,res,False
 elliptic,bpn,err_target,0.927,0.0382,,,3,original reported SD,unchanged prior camera-ready result,res,True
-elliptic,varpro,err_target,0.0478,0.038,,,3,original reported SD,unchanged prior camera-ready result,res,False
-elliptic,basis_pinn,err_target,0.10820000000000002,0.09058999999999999,,,3,sample SD,unchanged prior camera-ready result,res,False
+elliptic,varprof1,err_target,0.04982,0.06375,0.049819700224345224,0.06374744340506748,3,sample SD (ddof=1),verified full-budget seed-aligned runs; all three fixed seeds retained,res,False
+elliptic,basis_pinn,err_target,0.03803,0.01872,0.038026778027415276,0.018722351330771627,3,sample SD (ddof=1),verified full-budget seed-aligned runs; all three fixed seeds retained,res,False
 elliptic,vp,err_target,0.0176,0.00808,,,3,original reported SD,unchanged prior camera-ready result,bestres,False
 darcy,vanilla,err_target,0.036629999999999996,0.01166,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,hpinn,err_target,0.02451,0.001041,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,vanilla_weighted,err_target,0.008422,0.001175,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,multiadam,err_target,0.12860000000000002,0.11020000000000002,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,bpn,err_target,0.0141,0.0007865000000000001,,,3,sample SD,unchanged prior camera-ready result,res,False
-darcy,varpro,err_target,0.01045,0.0008455,,,3,sample SD,unchanged prior camera-ready result,res,False
+darcy,varprof1,err_target,0.01045,0.0008455,,,3,sample SD,unchanged prior camera-ready result,res,False
 darcy,basis_pinn,err_target,0.006742,0.00017030000000000002,,,3,sample SD,unchanged prior camera-ready result,secondres,False
 darcy,vp,err_target,0.00046840000000000006,2.1410000000000003e-05,,,3,sample SD,unchanged prior camera-ready result,bestres,False
 fisher,vanilla,err_target,0.03308,0.0036450000000000002,,,10,sample SD,unchanged prior camera-ready result,res,False
 fisher,hpinn,err_target,0.07219,0.006805,,,10,sample SD,unchanged prior camera-ready result,res,False
 fisher,vanilla_weighted,err_target,0.1705,0.023780000000000003,,,10,sample SD,unchanged prior camera-ready result,res,False
 fisher,multiadam,err_target,1.305,0.4967,,,10,sample SD,unchanged prior camera-ready result,res,True
-fisher,bpn,err_target,0.269,0.05221,,,10,sample SD,unchanged prior camera-ready result,res,False
-fisher,varpro,err_target,0.3647,0.016390000000000002,,,10,sample SD,unchanged prior camera-ready result,res,False
+fisher,bpn,err_target,0.2796,0.2108,0.2795592486858368,0.2107525229169372,10,sample SD (ddof=1),verified corrected full-budget runs; all fixed seeds retained,res,False
+fisher,varprof1,err_target,0.3647,0.016390000000000002,,,10,sample SD,unchanged prior camera-ready result,res,False
 fisher,basis_pinn,err_target,0.004963,0.0002269,0.004962561512365937,0.00022691164462077155,10,sample SD,new matched Fisher final summaries,secondres,False
 fisher,vp,err_target,0.004381,0.0002178,0.004381291568279266,0.0002177521479152623,10,sample SD,new matched Fisher final summaries,bestres,False
