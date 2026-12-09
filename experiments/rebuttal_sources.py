@@ -19,6 +19,7 @@ import sys
 import time
 import numpy as np
 import torch
+from cosine_basis import CosineTensorBasis, cosine_metadata
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -82,7 +83,10 @@ class SourceStepper:
         m.set_seed(args.seed);torch.set_default_dtype(torch.float32)
         self.data=m.make_problem_data(self.cfg,self.device)
         self.train,self.noise_sigma=make_source_training_data(m,self.cfg,self.data,self.device,args.seed,args.noise)
-        self.basis=m.SineTensorBasis(args.basis_size).to(self.device)
+        if args.basis_family=='cosine' and args.problem!='elliptic':
+            raise ValueError('The cosine target dictionary is supported only for Elliptic')
+        basis_class=CosineTensorBasis if args.basis_family=='cosine' else m.SineTensorBasis
+        self.basis=basis_class(args.basis_size).to(self.device)
         if args.basis_family=='rbf':
             sys.path.insert(0,str(ROOT/'source/aaai/fisher'))
             from fisher_core.basis import PositivePartitionRBF2D
@@ -198,6 +202,11 @@ class SourceStepper:
             'validation_data':{k:v.detach().cpu() for k,v in self.validation.items()},
             'args':vars(self.args),'config':asdict(self.cfg)},path)
 
+    def protocol_metadata(self):
+        if self.nn is None and self.args.basis_family=='cosine':
+            return cosine_metadata(self.basis.max_mode)
+        return {}
+
     def load_checkpoint(self,path):
         ck=torch.load(path,map_location=self.device,weights_only=False)
         for key in ('problem','method','seed','basis_size','basis_family','alpha','noise','n_observations'):
@@ -222,7 +231,7 @@ def parser():
     p.add_argument('--method',choices=['vp','basis_pinn','vanilla_weighted','vanilla','hpinn','multiadam','bpn'],required=True)
     p.add_argument('--seed',type=int,default=100);p.add_argument('--device',default='cuda:0')
     p.add_argument('--output',type=Path,required=True);p.add_argument('--target',default='original')
-    p.add_argument('--basis-size',type=int);p.add_argument('--basis-family',choices=['sine','rbf'],default='sine')
+    p.add_argument('--basis-size',type=int);p.add_argument('--basis-family',choices=['sine','cosine','rbf'],default='sine')
     p.add_argument('--alpha',type=float,default=1e-6);p.add_argument('--noise',type=float,default=0.)
     p.add_argument('--n-observations',type=int);p.add_argument('--frozen-target',type=Path,default=ROOT/'configs/frozen_targets.json')
     p.add_argument('--resume-checkpoint',type=Path);p.add_argument('--profile-only',action='store_true')
@@ -231,12 +240,14 @@ def parser():
     p.add_argument('--max-compute-seconds',type=float);p.add_argument('--compute-budget-from-summary',type=Path)
     p.add_argument('--compute-block-steps',type=int,default=50)
     p.add_argument('--bpn-basis-size',type=int,default=5,
-        help='Native BPN sine modes per axis (supplied notebooks use5 for both PDEs)')
+        help='Native BPN modes per axis (5 for both source benchmarks)')
     p.add_argument('--smoke-steps',type=int);return p
 
 
 def main():
     args=parser().parse_args();torch.set_num_threads(1)
+    if args.basis_family=='cosine' and args.problem!='elliptic':
+        raise ValueError('The cosine target dictionary is supported only for Elliptic')
     if not args.smoke_steps and (not args.frozen_target or not args.frozen_target.exists()):
         raise RuntimeError('Full rebuttal runs require the target-freeze manifest created after Fisher search.')
     args.basis_size=args.basis_size or (48 if args.problem=='elliptic' else 5)

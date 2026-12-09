@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 import statistics
-from run_experiment import METHODS, PROBLEMS, SEEDS
+from run_experiment import METHODS, PROBLEMS, SEEDS, ELLIPTIC_COSINE_METHODS
 
 ROOT = Path(__file__).resolve().parent
 CORRECTED_VERSIONS = {
@@ -47,6 +47,13 @@ def collect(output_root):
                 expected_version = CORRECTED_VERSIONS.get((problem, method))
                 if expected_version and summary.get('algorithm_version') != expected_version:
                     raise ValueError(f'Outdated experiment protocol: {directory}; expected {expected_version}')
+                if problem == 'elliptic' and method in ELLIPTIC_COSINE_METHODS:
+                    expected_size = 5 if method == 'bpn' else 48
+                    if (summary.get('basis_family') != 'cosine'
+                            or summary.get('native_basis_family') != 'cosine'
+                            or summary.get('native_basis_size') != expected_size):
+                        raise ValueError(f'Outdated Elliptic dictionary: {directory}; '
+                                         f'expected {expected_size}x{expected_size} cosine modes')
                 pair = [float(summary[k]) for k in ('err_u', 'err_target')]
                 if not all(math.isfinite(value) and value >= 0 for value in pair):
                     raise ValueError(f'Nonfinite or invalid final error: {directory}')
@@ -77,7 +84,7 @@ def main():
     complete = sum(row['n'] == row['planned_n'] for row in rows)
     print(f'{complete}/32 groups complete. Results: {args.output}')
     print('SD is sample SD (ddof=1); blank when fewer than two runs exist.')
-    print('Original P/E seeds were confirmed by the experiment authors; retained legacy aggregates lack individual records and an independently verified SD convention.')
+    print('Final Table 1 uses verified individual runs for all 32 groups; Elliptic basis methods use cosine dictionaries.')
     if args.require_complete and complete != 32:
         raise SystemExit(2)
 

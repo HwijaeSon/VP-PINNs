@@ -23,6 +23,7 @@ import numpy as np
 import torch
 from scipy.optimize import least_squares
 from threadpoolctl import threadpool_limits
+from cosine_basis import CosineTensorBasis, cosine_metadata
 
 ROOT=Path(__file__).resolve().parents[1]
 VENDOR=next((ROOT/'source/aaai/varpro').rglob('fisher_kpp_varpro_f1.py')).parent
@@ -85,6 +86,8 @@ class MeasuredSolver:
 
 
 def load_module(args):
+    if getattr(args,'basis_family','sine')=='cosine' and args.problem!='elliptic':
+        raise ValueError('The cosine target dictionary is supported only for Elliptic')
     sys.path.insert(0,str(VENDOR))
     filename={'fisher':'fisher_kpp','darcy':'darcy','parabolic':'parabolic','elliptic':'elliptic'}[args.problem]+'_varpro_f1.py'
     path=VENDOR/filename;tree=ast.parse(path.read_text())
@@ -116,6 +119,12 @@ def load_module(args):
             kw['max_observations']=args.n_observations or 1200
             return old_cls(*a,**kw)
         module.TrainConfig=train_config
+    elif args.problem=='elliptic':
+        core=module.original
+        if not hasattr(core,'_native_sine_basis'):
+            core._native_sine_basis=core.SineTensorBasis
+        core.SineTensorBasis=(CosineTensorBasis if getattr(args,'basis_family','sine')=='cosine'
+                              else core._native_sine_basis)
     elif args.problem=='parabolic':
         core=module.original;old_build=core.build_training_sets
         def build(cfg,data,device):
@@ -136,12 +145,15 @@ def main():
     p.add_argument('--target',required=True);p.add_argument('--seed',type=int,required=True)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--frozen-target',type=Path,default=ROOT/'configs/frozen_targets.json')
     p.add_argument('--noise',type=float,default=0.);p.add_argument('--n-observations',type=int)
+    p.add_argument('--basis-family',choices=['sine','cosine'],default='sine')
     p.add_argument('--data-root',type=Path,default=ROOT/'datasets/fisher')
     p.add_argument('--device',default='cpu',choices=['cpu'])
     p.add_argument('--profile-only',action='store_true');p.add_argument('--measure-full-compute',action='store_true')
     p.add_argument('--compute-budget-from-summary',type=Path);p.add_argument('--max-compute-seconds',type=float)
     p.add_argument('--smoke-test',action='store_true');p.add_argument('--max-nfev',type=int,default=400000)
     args=p.parse_args()
+    if args.basis_family=='cosine' and args.problem!='elliptic':
+        p.error('The cosine target dictionary is supported only for Elliptic')
     if sum((args.profile_only,args.measure_full_compute,args.compute_budget_from_summary is not None,args.max_compute_seconds is not None))>1:p.error('Choose one compute mode')
     if args.max_nfev!=400000 and not args.smoke_test:p.error('Nonstandard cap requires --smoke-test')
     if args.problem in ('darcy','fisher') and not args.smoke_test:
@@ -191,6 +203,18 @@ def main():
         module.run(**kwargs)
         elapsed=time.perf_counter()-start
     metrics=json.loads((args.output/'native/metrics.json').read_text())
+    basis_metadata={}
+    if args.problem=='elliptic':
+        hp=metrics['hyperparameters'];size=int(hp['source_max_mode'])
+        basis_metadata=dict(basis_family=args.basis_family,basis_size=size,
+            native_basis_family=args.basis_family,native_basis_size=size,
+            native_basis_dimension=size*size,alpha=float(hp['ridge']))
+        if args.basis_family=='cosine':
+            basis_metadata.update(cosine_metadata(size))
+            hp.update(source_basis_family='tensor_cosine',source_mode_count_per_axis=size,
+                source_minimum_mode=0,source_maximum_mode=size-1,
+                source_basis_normalization='none',source_basis_dimension=size*size)
+            write(args.output/'native/metrics.json',metrics)
     error_key={'fisher':'err_r','darcy':'err_k','elliptic':'err_f','parabolic':'err_f'}[args.problem]
     kind='cpu_smoke' if args.smoke_test else 'compute_profile' if args.profile_only else 'matched_compute_budget' if args.max_compute_seconds is not None else 'full_original_budget'
     algorithm_version='elliptic_varpro_noise0_v2' if args.problem=='elliptic' else VERSION
@@ -206,12 +230,14 @@ def main():
         summary['native_objective']=metrics['solver']['cost']
         summary['native_objective_definition']='SciPy cost=0.5*||residual||^2: weighted PDE/Neumann-BC/observation MSEs plus weight_pde*ridge*||coefficients||^2, all multiplied by 0.5'
     if args.smoke_test:summary['is_complete_original_budget']=False
+    summary.update(basis_metadata)
     manifest=dict(problem=args.problem,method='varprof1',target=args.target,seed=args.seed,algorithm_version=algorithm_version,
         source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (path,VENDOR/'common.py')},
         frozen_target_sha256=hashlib.sha256(args.frozen_target.read_bytes()).hexdigest() if args.frozen_target else None,
         args={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         setup_scope='Feature construction and one-time factorization excluded from optimization compute; total wall includes these and IO.',
         solver_stopping='Original tolerances retained; converged solution may use less than available common budget. No dummy updates charged.')
+    manifest.update(basis_metadata)
     write(args.output/'manifest.json',manifest);write(args.output/'summary.json',summary)
     print(json.dumps(summary,indent=2),flush=True)
 

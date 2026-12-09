@@ -20,14 +20,11 @@ METHODS = ('vp', 'basis_pinn', 'vanilla', 'vanilla_weighted', 'hpinn', 'multiada
 TARGETS = dict(parabolic='original', elliptic='original', darcy='analytic', fisher='analytic_shifted')
 SEEDS = dict(parabolic=(42, 43, 44), elliptic=(42, 43, 44),
              darcy=(100, 101, 102), fisher=tuple(range(100, 110)))
+ELLIPTIC_COSINE_METHODS = ('vp', 'basis_pinn', 'bpn', 'varprof1')
 
 
 def result_provenance(problem, method):
-    if (problem in ('darcy', 'fisher') or method == 'basis_pinn'
-            or problem == 'elliptic' and method in ('multiadam', 'varprof1')):
-        return 'verified final per-seed summaries'
-    return ('retained original three-run aggregate; seeds confirmed by the original '
-            'experiment authors; individual records and original SD convention unavailable')
+    return 'verified final per-seed results; mean and sample SD (ddof=1)'
 
 
 def build_command(problem, method, seed, device, output, data_root, smoke=False):
@@ -41,6 +38,8 @@ def build_command(problem, method, seed, device, output, data_root, smoke=False)
                 '--noise', '0.01' if problem == 'fisher' else '0', '--max-nfev', '400000']
         if problem == 'fisher':
             args += ['--n-observations', '1200']
+        if problem == 'elliptic':
+            args += ['--basis-family', 'cosine']
         if smoke:
             args[args.index('--max-nfev') + 1] = '2'
             args += ['--smoke-test']
@@ -49,7 +48,8 @@ def build_command(problem, method, seed, device, output, data_root, smoke=False)
         args = ['--problem', problem, '--method', method, '--seed', str(seed),
                 '--device', device, '--output', str(output), '--target', 'original',
                 '--basis-size', '5' if problem == 'parabolic' else '48',
-                '--basis-family', 'sine', '--alpha', '1e-6', '--noise', '0',
+                '--basis-family', 'cosine' if problem == 'elliptic' and method in ELLIPTIC_COSINE_METHODS else 'sine',
+                '--alpha', '1e-6', '--noise', '0',
                 '--frozen-target', str(freeze)]
         if method == 'bpn':
             args += ['--bpn-basis-size', '5']

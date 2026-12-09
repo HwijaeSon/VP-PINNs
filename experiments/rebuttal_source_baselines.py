@@ -18,6 +18,7 @@ import types
 import torch
 
 from rebuttal_sources import ROOT, SourceStepper, load_core, make_source_training_data
+from cosine_basis import CosineTensorBasis, cosine_metadata
 
 
 def notebook_definitions(problem,method):
@@ -194,7 +195,10 @@ class BPNSourceStepper(SourceStepper):
         self.core.set_seed(args.seed);torch.set_default_dtype(torch.float32)
         self.data=self.core.make_problem_data(self.cfg,self.device)
         self.train,self.noise_sigma=make_source_training_data(self.core,self.cfg,self.data,self.device,args.seed,args.noise)
-        self.basis=self.native.SineTensorBasis(getattr(args,'bpn_basis_size',5)).to(self.device)
+        if args.basis_family=='cosine' and args.problem!='elliptic':
+            raise ValueError('The cosine target dictionary is supported only for Elliptic')
+        basis_class=CosineTensorBasis if args.basis_family=='cosine' else self.native.SineTensorBasis
+        self.basis=basis_class(getattr(args,'bpn_basis_size',5)).to(self.device)
         self.basis.eval()
         for parameter in self.basis.parameters():parameter.requires_grad_(False)
         self.model=self.native.MLP(self.cfg.hidden_dims_u).to(self.device)
@@ -249,7 +253,7 @@ class BPNSourceStepper(SourceStepper):
         self.outer_updates=ext['outer_updates'];self.last_hypergradient_diagnostics=ext['last_hypergradient_diagnostics']
 
     def protocol_metadata(self):
-        return {'representation_version':self.representation_version,'target_representation':'fixed_sine_basis',
+        metadata={'representation_version':self.representation_version,'target_representation':'fixed_sine_basis',
             'algorithm_version':'source_native_baselines_v1',
             'native_basis_size':self.basis.max_mode,'native_basis_family':'sine','native_basis_dimension':self.basis.output_dim,
             'native_notebook':str(self.native_path.relative_to(ROOT)),
@@ -264,6 +268,10 @@ class BPNSourceStepper(SourceStepper):
             'budget_extension_protocol':'Continue native50-inner-update outer cycles and original learning rates beyond400000 state updates',
             'sampling_noise_protocol':'Shared source benchmark sampler; observation noise generator seed+100000',
             'native_basis_caveat':'Both supplied BPN notebooks use5 modes/axis; elliptic VP default48 is a different dictionary'}
+        if self.args.basis_family=='cosine':
+            metadata.update(cosine_metadata(self.basis.max_mode))
+            metadata['native_basis_caveat']='BPN retains 5 modes per axis; VP/Basis/VarPro-F1 retain 48. Only sine to cosine changes.'
+        return metadata
 
 
 def make_extended_stepper(args):
