@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 import statistics
-from run_experiment import METHODS, PROBLEMS, SEEDS, ELLIPTIC_COSINE_METHODS
+from _shared.cli import METHODS, PROBLEMS, SEEDS, ELLIPTIC_COSINE_METHODS
 
 ROOT = Path(__file__).resolve().parent
 CORRECTED_VERSIONS = {
